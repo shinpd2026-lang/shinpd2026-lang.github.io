@@ -153,6 +153,30 @@ ul{margin:0;padding:0;list-style:none}
 .btn-line{background:transparent;color:#eee4d1;border-color:rgba(226,198,142,.42)}
 .btn-line:hover{border-color:var(--gold-l);background:rgba(226,198,142,.08)}
 .btn-kakao{background:var(--kakao);color:#3c1e1e}
+.btn-free{background:transparent;color:var(--gold-l);border-color:rgba(226,198,142,.6)}
+.btn-free:hover{background:rgba(226,198,142,.1);border-color:var(--gold-l)}
+
+/* ── free app band ───────────────────────── */
+.freeband{padding:clamp(34px,5vw,52px) 0 0}
+.free-card{
+  background:linear-gradient(140deg,#1e2c49 0%,#16213a 45%,var(--navy) 100%);
+  border:1px solid rgba(200,163,93,.34);border-radius:20px;
+  padding:clamp(22px,3.6vw,34px);color:var(--cream);
+  display:flex;gap:22px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  box-shadow:0 26px 54px -38px rgba(13,20,36,.95);
+}
+.free-card .fc-eyebrow{font-size:11px;letter-spacing:.28em;color:var(--gold);font-weight:800}
+.free-card h2{font-size:clamp(21px,3vw,27px);margin-top:8px;color:#fff;line-height:1.42}
+.free-card p{margin-top:10px;font-size:13.5px;color:#c9c2b3;line-height:1.8;max-width:580px}
+.free-card p b{color:var(--gold-l);font-weight:600}
+.free-card .fc-right{display:flex;flex-direction:column;gap:9px;align-items:flex-start;flex:0 0 auto}
+.free-card .fc-meta{font-size:11.5px;color:#8f98a9;letter-spacing:.01em}
+@media (max-width:640px){
+  .free-card{gap:16px}
+  .free-card .fc-right{width:100%}
+  .free-card .fc-right .btn{width:100%}
+  .free-card .fc-meta{text-align:center;width:100%}
+}
 .btn-dark{background:var(--navy);color:var(--cream);border-color:var(--navy)}
 .btn-dark:hover{background:var(--navy-3)}
 .hero-badges{
@@ -372,6 +396,7 @@ table.spec tr:last-child th, table.spec tr:last-child td{border-bottom:0}
   <div class="wrap">
     <div><strong>케이스타샵</strong>이 운영하는 <span class="pc-only">온라인 1:1 사주·궁합 리포트 </span>브랜드 · <strong>시니파툼</strong></div>
     <div class="tb-right">
+      <a href="app.html">무료 사주 맛보기</a>
       <a href="https://pf.kakao.com/_KxkrxmX" target="_blank" rel="noopener">카카오톡 채널</a>
       <a href="https://www.groble.im/products/6uQPWn" target="_blank" rel="noopener">결제·신청</a>
     </div>
@@ -388,6 +413,7 @@ table.spec tr:last-child th, table.spec tr:last-child td{border-bottom:0}
       </span>
     </a>
     <nav class="nav">
+      <a href="app.html">무료 맛보기</a>
       <a href="#products">상품 안내</a>
       <a href="#report">리포트 구성</a>
       <a href="#how">진행 방법</a>
@@ -415,8 +441,8 @@ table.spec tr:last-child th, table.spec tr:last-child td{border-bottom:0}
         네 장의 리포트로 정리해 이메일로 보내 드립니다.
       </p>
       <div class="hero-actions">
+        <a class="btn btn-free" href="app.html">무료로 사주 맛보기</a>
         <a class="btn btn-gold" href="https://www.groble.im/products/6uQPWn" target="_blank" rel="noopener">사주 리포트 결제하기</a>
-        <a class="btn btn-line" href="https://pf.kakao.com/_KxkrxmX" target="_blank" rel="noopener">카카오톡 채널 문의</a>
       </div>
       <div class="hero-badges">
         <span><i></i>1:1 맞춤 집필 (자동 생성 아님)</span>
@@ -433,6 +459,23 @@ table.spec tr:last-child th, table.spec tr:last-child td{border-bottom:0}
       <div class="trust-item"><b>사업자 운영 브랜드</b><span>케이스타샵 · 통신판매업 신고</span></div>
       <div class="trust-item"><b>24시간 내 발송</b><span>접수 후 이메일 PDF 전달</span></div>
       <div class="trust-item"><b>1:1 맞춤 코멘트</b><span>질문에 맞춘 해석 포함</span></div>
+    </div>
+  </section>
+
+  <!-- FREE APP -->
+  <section class="sec freeband" id="free">
+    <div class="wrap">
+      <div class="free-card">
+        <div>
+          <div class="fc-eyebrow">FREE · 30 SEC</div>
+          <h2>결제 전에, 내 사주 여덟 글자부터</h2>
+          <p>생년월일시만 넣으면 정통 만세력으로 <b>사주 원국 · 오행 밸런스 · 2027 정미년 흐름 · 오늘의 개운 포인트</b>를 바로 보여 드립니다. 가입도, 결제도 필요 없습니다.</p>
+        </div>
+        <div class="fc-right">
+          <a class="btn btn-gold" href="app.html">무료 사주 맛보기 →</a>
+          <span class="fc-meta">로그인 없이 · 입력하신 정보는 서버에 저장하지 않습니다</span>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -739,6 +782,10 @@ table.spec tr:last-child th, table.spec tr:last-child td{border-bottom:0}
         <details>
           <summary>결제는 어떻게 하나요?</summary>
           <div class="a">그로블 상품 페이지에서 카카오페이·네이버페이·신용·체크카드로 결제합니다. 은행 계좌이체를 원하시면 카카오톡 채널로 문의해 주세요.</div>
+        </details>
+        <details>
+          <summary>결제 전에 무료로 먼저 볼 수 있나요?</summary>
+          <div class="a">네. <a href="app.html" style="color:var(--gold-d);font-weight:700;text-decoration:underline;text-underline-offset:2px">무료 사주 맛보기</a>에서 생년월일시만 넣으면 사주 여덟 글자와 오행 밸런스, 2027 정미년 한 줄 흐름, 오늘의 개운 포인트를 무료로 보실 수 있습니다. 로그인 없이 이용하실 수 있습니다.</div>
         </details>
         <details>
           <summary>상담(채팅)도 받을 수 있나요?</summary>
