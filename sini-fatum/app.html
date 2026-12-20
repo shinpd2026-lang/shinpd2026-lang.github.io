@@ -1373,7 +1373,8 @@ function ohaengDiag(p) {
   var UKEY = "sini_chat_v1", AKEY = "sini_chat_ai_v1";
   var usage = { date: todayStr(), freeUsed: 0, credits: 0, miniUnlocked: false, orders: [] };
   var DEFAULT_STORE_ID = "store-71e8356f-dec1-45bc-8787-9a8eff2a8484";
-  var ai = { mode: "sim", model: "gemini-2.5-flash-lite", geminiKey: "", workerUrl: "", workerKey: "", storeId: DEFAULT_STORE_ID, channelKey: "", customModel: "" };
+  var DEFAULT_CHANNEL_KEY = "channel-key-49d5cf5b-b278-4ff8-b645-19f3e89f3f14"; /* 포트원 테스트 채널 · 카카오페이(TC0ONETIME) — 실계약 후 실연동 채널키로 교체 */
+  var ai = { mode: "sim", model: "gemini-2.5-flash-lite", geminiKey: "", workerUrl: "", workerKey: "", storeId: DEFAULT_STORE_ID, channelKey: DEFAULT_CHANNEL_KEY, customModel: "" };
 
   try {
     var u = JSON.parse(safeGet(UKEY) || "null");
@@ -2101,7 +2102,7 @@ function ohaengDiag(p) {
       return;
     }
     if (kind === "reset") {
-      ai = { mode: "sim", model: "gemini-2.5-flash-lite", geminiKey: "", workerUrl: "", workerKey: "", storeId: DEFAULT_STORE_ID, channelKey: "", customModel: "" };
+      ai = { mode: "sim", model: "gemini-2.5-flash-lite", geminiKey: "", workerUrl: "", workerKey: "", storeId: DEFAULT_STORE_ID, channelKey: DEFAULT_CHANNEL_KEY, customModel: "" };
       chat.lastModeErr = ""; saveAI(); updateModeLine(); renderExtra();
       var st2 = $("ai-status"); if (st2) { st2.className = "ai-status"; st2.textContent = "초기화했어요. 체험 모드로 돌아왔습니다."; }
       return;
@@ -2127,7 +2128,7 @@ function ohaengDiag(p) {
   function portoneParams(prod, method) {
     var p = {
       storeId: ai.storeId || DEFAULT_STORE_ID,
-      channelKey: ai.channelKey || "channel-key-시니파툼-등록예정",
+      channelKey: ai.channelKey || DEFAULT_CHANNEL_KEY,
       paymentId: "sini-" + prod.id + "-" + Date.now().toString(36) + Math.floor(Math.random() * 900 + 100),
       orderName: prod.name,
       totalAmount: { currency: "CURRENCY_KRW", amount: prod.price },
@@ -2175,7 +2176,7 @@ function ohaengDiag(p) {
           '<button type="button" class="pay-btn" id="pay-go"' + (chat.payAgree ? "" : " disabled") + ">" + prod.price.toLocaleString("ko-KR") + "원 결제하기 (테스트)</button>" +
           '<button type="button" class="pay-cancel" id="pay-cancel">취소</button>' +
         "</div>" +
-        '<div class="pay-stub">※ 지금은 PG 심사·키 등록 전이라 실제 결제 대신 <b>테스트 결제</b>로 이용권이 즉시 열립니다. storeId·channelKey를 ⚙ 연동 설정에 넣고 PortOne SDK를 불러오면 아래 파라미터로 실제 결제창이 호출됩니다.' +
+        '<div class="pay-stub">※ 포트원 테스트 채널(카카오페이·TC0ONETIME)이 기본 등록되어 있고, 지금은 실제 결제 대신 <b>테스트 결제</b>로 이용권이 즉시 열립니다. PortOne SDK를 불러오면 아래 파라미터로 테스트 결제창이 호출됩니다.' +
           '<details open><summary>PortOne.requestPayment() 호출 파라미터</summary><pre>' + esc(JSON.stringify(params, null, 2)) + "</pre></details>" +
         "</div>" +
       "</div>";
