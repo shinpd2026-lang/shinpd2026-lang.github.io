@@ -1402,7 +1402,8 @@ function ohaengDiag(p) {
   var usage = { date: todayStr(), freeUsed: 0, credits: 0, miniUnlocked: false, orders: [] };
   var DEFAULT_STORE_ID = "store-71e8356f-dec1-45bc-8787-9a8eff2a8484";
   var DEFAULT_CHANNEL_KEY = "channel-key-49d5cf5b-b278-4ff8-b645-19f3e89f3f14"; /* 포트원 테스트 채널 · 카카오페이(TC0ONETIME) — 실계약 후 실연동 채널키로 교체 */
-  var ai = { mode: "sim", model: "gemini-2.5-flash-lite", geminiKey: "", workerUrl: "", workerKey: "", storeId: DEFAULT_STORE_ID, channelKey: DEFAULT_CHANNEL_KEY, customModel: "" };
+  var DEFAULT_WORKER_URL = "https://sini-fatum-ai.shinpd2026.workers.dev";
+  var ai = { mode: "worker", model: "gemini-3.5-flash-lite", geminiKey: "", workerUrl: DEFAULT_WORKER_URL, workerKey: "", storeId: DEFAULT_STORE_ID, channelKey: DEFAULT_CHANNEL_KEY, customModel: "" };
 
   try {
     var u = JSON.parse(safeGet(UKEY) || "null");
@@ -1664,7 +1665,7 @@ function ohaengDiag(p) {
       fetch(url, opts).then(function (r) { clearTimeout(timer); resolve(r); }, function (e) { clearTimeout(timer); reject(new Error(e && e.message ? e.message : "네트워크 오류")); });
     });
   }
-  function currentModel() { return (ai.customModel && ai.customModel.trim()) || ai.model || "gemini-2.5-flash-lite"; }
+  function currentModel() { return (ai.customModel && ai.customModel.trim()) || ai.model || "gemini-3.5-flash-lite"; }
   function callGemini(sysPrompt, userText, history) {
     if (!ai.geminiKey || !ai.geminiKey.trim()) return Promise.reject(new Error("Gemini API 키를 먼저 입력해 주세요"));
     var model = currentModel();
@@ -1953,8 +1954,8 @@ function ohaengDiag(p) {
       '<div class="ai-grid2">' +
         '<div class="ai-row"><label for="ai-model">모델</label>' +
           '<select id="ai-model">' +
-            '<option value="gemini-2.5-flash-lite"' + (ai.model === "gemini-2.5-flash-lite" ? " selected" : "") + '>gemini-2.5-flash-lite (권장)</option>' +
-            '<option value="gemini-3.5-flash-lite"' + (ai.model === "gemini-3.5-flash-lite" ? " selected" : "") + '>gemini-3.5-flash-lite</option>' +
+            '<option value="gemini-3.5-flash-lite"' + (ai.model === "gemini-3.5-flash-lite" ? " selected" : "") + '>gemini-3.5-flash-lite (권장)</option>' +
+            '<option value="gemini-2.5-flash-lite"' + (ai.model === "gemini-2.5-flash-lite" ? " selected" : "") + '>gemini-2.5-flash-lite</option>' +
           '</select></div>' +
         '<div class="ai-row"><label for="ai-custom-model">직접 입력 (선택)</label>' +
           '<input type="text" id="ai-custom-model" placeholder="예: gemini-2.5-flash" value="' + esc(ai.customModel) + '"></div>' +
@@ -1978,7 +1979,7 @@ function ohaengDiag(p) {
       '</div>' +
       '<div id="ai-status" aria-live="polite"></div>' +
       '<details class="ai-preview"><summary>시니에게 전달되는 사주 컨텍스트 보기</summary><pre id="ai-ctx-pre">' + esc(chat.ctx ? sajuContextText(chat.ctx) : "") + '</pre></details>' +
-      '<details class="ai-preview"><summary>Cloudflare Workers 응답 형식 예시</summary><pre>' + esc('POST { "model": "gemini-2.5-flash-lite", "system": "…", "context": "…", "history": [{"role":"user","text":"…"}], "message": "질문" }\n→ 200 { "reply": "시니의 답변 텍스트" }\n(CORS: Access-Control-Allow-Origin 허용 필요)') + '</pre></details>' +
+      '<details class="ai-preview"><summary>Cloudflare Workers 응답 형식 예시</summary><pre>' + esc('POST { "model": "gemini-3.5-flash-lite", "system": "…", "context": "…", "history": [{"role":"user","text":"…"}], "message": "질문" }\n→ 200 { "reply": "시니의 답변 텍스트" }\n(CORS: Access-Control-Allow-Origin 허용 필요)') + '</pre></details>' +
       '<div class="ai-note">키는 <b>이 브라우저(localStorage)</b>에만 저장돼요. 실시간 모드에서는 입력하신 사주 정보와 질문이 해당 API로 전송됩니다. 오프라인 단일 HTML에서는 인터넷 연결이 필요해요.</div>' +
     '</div>';
   }
@@ -2134,9 +2135,9 @@ function ohaengDiag(p) {
       return;
     }
     if (kind === "reset") {
-      ai = { mode: "sim", model: "gemini-2.5-flash-lite", geminiKey: "", workerUrl: "", workerKey: "", storeId: DEFAULT_STORE_ID, channelKey: DEFAULT_CHANNEL_KEY, customModel: "" };
+      ai = { mode: "worker", model: "gemini-3.5-flash-lite", geminiKey: "", workerUrl: DEFAULT_WORKER_URL, workerKey: "", storeId: DEFAULT_STORE_ID, channelKey: DEFAULT_CHANNEL_KEY, customModel: "" };
       chat.lastModeErr = ""; saveAI(); updateModeLine(); renderExtra();
-      var st2 = $("ai-status"); if (st2) { st2.className = "ai-status"; st2.textContent = "초기화했어요. 체험 모드로 돌아왔습니다."; }
+      var st2 = $("ai-status"); if (st2) { st2.className = "ai-status"; st2.textContent = "초기화했어요. 기본 실시간 AI(Cloudflare Workers)로 돌아왔습니다."; }
       return;
     }
     if (kind === "test") {
