@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>시니파툼 (SINI FATUM) | 정통 만세력 사주·궁합 리포트 · 990원 캐릭터 AI 상담 — 케이스타샵</title>
+<script src="https://cdn.portone.io/v2/browser-sdk.js"></script>
 <meta name="description" content="시니파툼은 케이스타샵이 운영하는 정통 만세력 기반 사주·궁합 리포트 브랜드입니다. 캐릭터 AI 사주 상담 5회권 990원(결제 즉시 웹앱 이용), 1:1 사주·궁합 미니 풀이 990원(결제 즉시 열람), 1:1 종합 사주 4장 풀리포트 PDF 5,900원, 1:1+2인 심층 궁합 7장 풀리포트 PDF 9,900원(접수 후 30분~24시간 내 이메일 발송).">
 <meta name="keywords" content="시니파툼, SINI FATUM, 사주, 궁합, 만세력, 사주 리포트, 토정비결, 케이스타샵">
 <meta name="author" content="케이스타샵">
@@ -434,6 +435,21 @@ table.spec tr:last-child th, table.spec tr:last-child td{border-bottom:0}
 .modal .m-foot{margin-top:14px;display:grid;gap:8px}
 .modal .pay-cancel{width:100%;min-height:46px;border:1px solid var(--line-2);border-radius:12px;background:#fff;color:var(--ink-2);font-weight:700;font-size:13.5px;cursor:pointer;font-family:inherit}
 
+.pay-sum{background:#f7f2e8;border:1px solid #e7e1d4;border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.pay-sum .ps-kind{font-size:11px;font-weight:700;color:#a5813f;letter-spacing:.06em}
+.pay-sum .ps-name{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--ink);margin:4px 0}
+.pay-sum .ps-row{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--sub)}
+.pay-sum .ps-row b{font-size:17px;color:var(--ink)}
+.pay-sum .ps-term{font-size:11.5px;color:#646d7d;margin-top:6px}
+.pay-m-th{font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:7px}
+.pay-methods{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}
+.pay-methods button{border:1px solid var(--line-2);background:#fff;border-radius:10px;padding:10px 8px;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;font-family:inherit}
+.pay-methods button[aria-pressed="true"]{border-color:var(--gold-d);background:#fbf4e4;color:#172033;box-shadow:0 0 0 1px var(--gold-d)}
+.pay-agree{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--ink-2);line-height:1.55;margin-bottom:14px;cursor:pointer}
+.pay-agree input{margin-top:3px;flex-shrink:0}
+.pay-agree button{border:0;background:none;padding:0;color:var(--gold-d);font-weight:700;text-decoration:underline;cursor:pointer;font-size:12px;font-family:inherit}
+.pay-btn{flex:1;border:0;border-radius:10px;padding:12px 14px;font-size:14px;font-weight:700;background:linear-gradient(180deg,#dcba7a,var(--gold) 58%,var(--gold-d));color:#172033;cursor:pointer;font-family:inherit}
+.pay-btn:disabled{opacity:.45;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -553,8 +569,8 @@ table.spec tr:last-child th, table.spec tr:last-child td{border-bottom:0}
             <li><b>청약철회 기준</b> : 이용(질문) 전 결제일로부터 7일 이내 전액 환불 · 1회 이상 사용 시 청약철회 제한 (결제 전 고지)</li>
           </ul>
           <div class="p-cta">
-            <a class="btn btn-gold" href="app.html">990원으로 시작하기</a>
-            <div class="p-note">결제 즉시 웹앱 이용 · <button type="button" class="inline-link" data-policy="refund">취소·환불 규정</button></div>
+            <button type="button" class="btn btn-gold" data-direct-buy="chat5">990원 결제하기</button>
+            <div class="p-note">결제 즉시 웹앱 이용 · <a class="inline-link" href="app.html">무료 1회 먼저 해보기</a> · <button type="button" class="inline-link" data-policy="refund">취소·환불 규정</button></div>
           </div>
         </div>
 
@@ -571,8 +587,8 @@ table.spec tr:last-child th, table.spec tr:last-child td{border-bottom:0}
             <li><b>청약철회 기준</b> : 결과 열람 전 결제일로부터 7일 이내 전액 환불 · 열람 후 청약철회 제한 (결제 전 고지)</li>
           </ul>
           <div class="p-cta">
-            <a class="btn btn-dark" href="app.html">990원으로 시작하기</a>
-            <div class="p-note">결제 즉시 웹앱 열람 · <button type="button" class="inline-link" data-policy="refund">취소·환불 규정</button></div>
+            <button type="button" class="btn btn-dark" data-direct-buy="mini">990원 결제하기</button>
+            <div class="p-note">결제 즉시 웹앱 열람 · <a class="inline-link" href="app.html">무료 1회 먼저 해보기</a> · <button type="button" class="inline-link" data-policy="refund">취소·환불 규정</button></div>
           </div>
         </div>
       </div>
@@ -957,6 +973,7 @@ table.spec tr:last-child th, table.spec tr:last-child td{border-bottom:0}
 </a>
 
 
+<div class="modal-bg" id="pay-modal" aria-hidden="true"></div>
 <div class="modal-bg" id="policy-modal" aria-hidden="true"></div>
 <script>
 /* ══════════════════════════════════════════════════════════════
@@ -1102,6 +1119,98 @@ table.spec tr:last-child th, table.spec tr:last-child td{border-bottom:0}
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeTop(); });
 
   window.SiniPolicy = { open: open, close: close, closeTop: closeTop, TEXTS: TEXTS };
+})();
+
+(function () {
+  var STORE_ID = "store-71e8356f-dec1-45bc-8787-9a8eff2a8484";
+  var CHANNEL_KEY = "channel-key-49d5cf5b-b278-4ff8-b645-19f3e89f3f14";
+  var PRODUCTS = {
+    chat5: { id: "chat5", kind: "단건 이용권", name: "캐릭터 AI 사주 상담 5회권", price: 990, term: "결제 즉시 웹앱 이용 · 이용기간 결제일로부터 30일" },
+    mini:  { id: "mini",  kind: "단건 리포트", name: "1:1 사주·궁합 미니 풀이", price: 990, term: "결제 즉시 웹앱 열람 · 열람기간 결제일로부터 30일" }
+  };
+  var PROVIDERS = { KAKAOPAY: "카카오페이", NAVERPAY: "네이버페이", TOSSPAY: "토스페이", CARD: "신용·체크카드" };
+  var curProd = null, curMethod = "TOSSPAY", agreed = false;
+
+  function bg() { return document.getElementById("pay-modal"); }
+  function closePay() { var el = bg(); if (el) { el.classList.remove("on"); el.innerHTML = ""; } document.body.style.overflow = ""; }
+  function renderPay() {
+    var el = bg(); if (!el || !curProd) return;
+    var methods = ["TOSSPAY", "KAKAOPAY", "NAVERPAY", "CARD"].map(function (m) {
+      return '<button type="button" data-pm="' + m + '" aria-pressed="' + (curMethod === m ? "true" : "false") + '">' + PROVIDERS[m] + "</button>";
+    }).join("");
+    el.innerHTML =
+      '<div class="modal" role="dialog" aria-modal="true" aria-labelledby="direct-pay-ttl">' +
+        '<button type="button" class="m-close" aria-label="결제창 닫기">×</button>' +
+        '<h3 id="direct-pay-ttl">결제하기</h3>' +
+        '<div class="m-sub">포트원(PortOne) v2 보안 결제 · 1회성 단건 결제</div>' +
+        '<div class="pay-sum">' +
+          '<div class="ps-kind">' + curProd.kind + "</div>" +
+          '<div class="ps-name">' + curProd.name + "</div>" +
+          '<div class="ps-row"><span>' + curProd.term + "</span><b>" + curProd.price.toLocaleString("ko-KR") + "원</b></div>" +
+          '<div class="ps-term">구독·자동결제 아님 · 1회성 단건 결제</div>' +
+        "</div>" +
+        '<div class="pay-m-th">결제 수단</div>' +
+        '<div class="pay-methods">' + methods + "</div>" +
+        '<label class="pay-agree"><input type="checkbox" id="direct-pay-agree"' + (agreed ? " checked" : "") + ">" +
+          '<span>[필수] 상품명·금액·제공 기간을 확인했고, <button type="button" data-policy="terms">이용약관</button> · <button type="button" data-policy="privacy">개인정보처리방침</button> · <button type="button" data-policy="refund">취소·환불 규정</button>에 동의합니다.</span></label>' +
+        '<div class="m-foot">' +
+          '<button type="button" class="pay-btn" id="direct-pay-go"' + (agreed ? "" : " disabled") + ">" + curProd.price.toLocaleString("ko-KR") + "원 결제하기</button>" +
+          '<button type="button" class="pay-cancel" id="direct-pay-cancel">취소</button>' +
+        "</div>" +
+      "</div>";
+    el.querySelector(".m-close").addEventListener("click", closePay);
+    document.getElementById("direct-pay-cancel").addEventListener("click", closePay);
+    el.querySelectorAll("[data-pm]").forEach(function (b) {
+      b.addEventListener("click", function () { curMethod = b.dataset.pm; renderPay(); });
+    });
+    var ag = document.getElementById("direct-pay-agree");
+    ag.addEventListener("change", function () { agreed = this.checked; document.getElementById("direct-pay-go").disabled = !this.checked; });
+    document.getElementById("direct-pay-go").addEventListener("click", function () {
+      if (!agreed) return;
+      var btn = this;
+      var params = {
+        storeId: STORE_ID,
+        channelKey: CHANNEL_KEY,
+        paymentId: "sini-" + curProd.id + "-" + Date.now().toString(36) + Math.floor(Math.random() * 900 + 100),
+        orderName: curProd.name,
+        totalAmount: { currency: "CURRENCY_KRW", amount: curProd.price },
+        payMethod: curMethod === "CARD" ? "CARD" : "EASY_PAY",
+        customData: { productId: curProd.id, source: "sini_landing_v2" }
+      };
+      if (curMethod !== "CARD") params.easyPay = { easyPayProvider: curMethod };
+      if (window.PortOne && typeof window.PortOne.requestPayment === "function") {
+        btn.disabled = true; btn.textContent = "결제창 여는 중…";
+        window.PortOne.requestPayment(params).then(function (resp) {
+          if (resp && resp.code) {
+            btn.disabled = false; btn.textContent = curProd.price.toLocaleString("ko-KR") + "원 결제하기";
+            alert("결제가 취소되었어요: " + (resp.message || resp.code));
+            return;
+          }
+          closePay();
+          window.location.href = "app.html";
+        }).catch(function (err) {
+          btn.disabled = false; btn.textContent = curProd.price.toLocaleString("ko-KR") + "원 결제하기";
+          alert("결제창 오류: " + (err && err.message ? err.message : err));
+        });
+      } else {
+        window.location.href = "app.html?buy=" + encodeURIComponent(curProd.id);
+      }
+    });
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest ? e.target.closest("[data-direct-buy]") : null;
+    if (b) {
+      e.preventDefault();
+      var p = PRODUCTS[b.dataset.directBuy]; if (!p) return;
+      curProd = p; curMethod = "TOSSPAY"; agreed = false;
+      renderPay();
+      var el = bg(); if (el) el.classList.add("on");
+      document.body.style.overflow = "hidden";
+      return;
+    }
+    var el = bg();
+    if (el && el.classList.contains("on") && e.target === el) closePay();
+  });
 })();
 
 </script>

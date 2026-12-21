@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>무료 사주 맛보기 + 시니 상담 | 시니파툼 (SINI FATUM)</title>
+<script src="https://cdn.portone.io/v2/browser-sdk.js"></script>
 <meta name="description" content="생년월일시만 넣으면 정통 만세력으로 사주 여덟 글자와 오행 밸런스, 2027 정미년 흐름, 오늘의 개운 포인트를 무료로 확인하고, 시니파툼 상담 캐릭터 시니에게 바로 질문해 보세요. 오늘 무료 질문 1회 · 추가 질문 5회권 990원.">
 <meta name="keywords" content="무료 사주, 사주팔자, 만세력, 오행, 2027 정미년, 시니파툼">
 <meta name="robots" content="index,follow">
@@ -505,6 +506,11 @@ input[type=text]:focus,select:focus{outline:none;border-color:var(--gold);box-sh
 .sini-toast.on{opacity:1;transform:translate(-50%,0)}
 @media (min-width:820px){.sini-toast{bottom:32px}}
 
+.pi-act{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.pi-buy{border:1px solid var(--gold-d);background:linear-gradient(180deg,#dcba7a,var(--gold) 58%,var(--gold-d));color:#172033;border-radius:8px;padding:5px 10px;font-size:11.5px;font-weight:800;font-family:inherit;cursor:pointer;white-space:nowrap}
+.pi-buy:hover{filter:brightness(1.04)}
+.pi-buy:active{transform:translateY(1px)}
+
 </style>
 </head>
 <body>
@@ -619,8 +625,8 @@ input[type=text]:focus,select:focus{outline:none;border-color:var(--gold);box-sh
       <section class="prodinfo" id="prodinfo" aria-label="이용권 및 상품 안내">
         <div class="pi-h"><b>이용권 · 상품 안내</b><span>PRODUCTS</span></div>
         <ul class="pilist">
-          <li><div><b>캐릭터 AI 사주 상담 5회권</b><span>결제 즉시 웹앱 이용 · 이용기간 결제일로부터 30일</span></div><em>990원</em></li>
-          <li><div><b>1:1 사주·궁합 미니 풀이</b><span>결제 즉시 웹앱 열람 · 열람기간 결제일로부터 30일</span></div><em>990원</em></li>
+          <li><div><b>캐릭터 AI 사주 상담 5회권</b><span>결제 즉시 웹앱 이용 · 이용기간 결제일로부터 30일</span></div><div class="pi-act"><em>990원</em><button type="button" class="pi-buy" data-buy="chat5">결제하기</button></div></li>
+          <li><div><b>1:1 사주·궁합 미니 풀이</b><span>결제 즉시 웹앱 열람 · 열람기간 결제일로부터 30일</span></div><div class="pi-act"><em>990원</em><button type="button" class="pi-buy" data-buy="mini">결제하기</button></div></li>
           <li><div><b>1:1 종합 사주 4장 풀리포트 PDF</b><span>접수 후 30분~24시간 내 이메일 발송</span></div><em>5,900원</em></li>
           <li><div><b>1:1+2인 심층 궁합 7장 풀리포트 PDF</b><span>접수 후 30분~24시간 내 이메일 발송</span></div><em>9,900원</em></li>
         </ul>
@@ -2194,7 +2200,7 @@ function ohaengDiag(p) {
       '<div class="modal" role="dialog" aria-modal="true" aria-labelledby="pay-ttl">' +
         '<button type="button" class="m-close" aria-label="결제창 닫기">×</button>' +
         '<h3 id="pay-ttl">결제하기</h3>' +
-        '<div class="m-sub">포트원(PortOne) v2 결제창 호출 구조 · <b>테스트 모드</b></div>' +
+        '<div class="m-sub">포트원(PortOne) v2 보안 결제 · 1회성 단건 결제</div>' +
         '<div class="pay-sum">' +
           '<div class="ps-kind">' + esc(prod.kind) + '</div>' +
           '<div class="ps-name">' + esc(prod.name) + '</div>' +
@@ -2206,11 +2212,8 @@ function ohaengDiag(p) {
         '<label class="pay-agree"><input type="checkbox" id="pay-agree"' + (chat.payAgree ? " checked" : "") + ">" +
           '<span>[필수] 상품명·금액·제공 기간을 확인했고, <button type="button" data-policy="terms">이용약관</button> · <button type="button" data-policy="privacy">개인정보처리방침</button> · <button type="button" data-policy="refund">취소·환불 규정</button>(디지털 콘텐츠 청약철회 기준 포함)에 동의합니다.</span></label>' +
         '<div class="m-foot">' +
-          '<button type="button" class="pay-btn" id="pay-go"' + (chat.payAgree ? "" : " disabled") + ">" + prod.price.toLocaleString("ko-KR") + "원 결제하기 (테스트)</button>" +
+          '<button type="button" class="pay-btn" id="pay-go"' + (chat.payAgree ? "" : " disabled") + ">" + prod.price.toLocaleString("ko-KR") + "원 결제하기</button>" +
           '<button type="button" class="pay-cancel" id="pay-cancel">취소</button>' +
-        "</div>" +
-        '<div class="pay-stub">※ 포트원 테스트 채널(카카오페이·TC0ONETIME)이 기본 등록되어 있고, 지금은 실제 결제 대신 <b>테스트 결제</b>로 이용권이 즉시 열립니다. PortOne SDK를 불러오면 아래 파라미터로 테스트 결제창이 호출됩니다.' +
-          '<details open><summary>PortOne.requestPayment() 호출 파라미터</summary><pre>' + esc(JSON.stringify(params, null, 2)) + "</pre></details>" +
         "</div>" +
       "</div>";
     bg.querySelector(".m-close").addEventListener("click", closePayModal);
@@ -2477,10 +2480,12 @@ function ohaengDiag(p) {
     var bg = $("pay-modal");
     if (bg && bg.classList.contains("on") && e.target === bg) closePayModal();
   });
-  // 공유 버튼 · 궁합 배너 버튼 (동적 렌더 후에도 동작하도록 위임)
+  // 공유 버튼 · 궁합 배너 버튼 · 하단 상품 결제 버튼 (동적 렌더 후에도 동작하도록 위임)
   document.addEventListener("click", function (e) {
     var t = e.target; if (!t || !t.closest) return;
     if (t.closest("[data-share]")) { e.preventDefault(); onShareClick(); return; }
+    var pb = t.closest("#prodinfo [data-buy]");
+    if (pb) { e.preventDefault(); openPayModal(pb.dataset.buy); return; }
     var mm = t.closest("[data-match-more]");
     if (mm) {
       e.preventDefault();
@@ -2501,6 +2506,10 @@ function ohaengDiag(p) {
   });
 
   chat.match = parseMatchParams();
+  try {
+    var qsBuy = new URLSearchParams(window.location.search || "").get("buy");
+    if (qsBuy && PRODUCTS[qsBuy]) { setTimeout(function () { openPayModal(qsBuy); }, 120); }
+  } catch (e) {}
 
   // 디버그/검증용 훅
   window.SiniChat = {
