@@ -473,6 +473,33 @@ input[type=text]:focus,select:focus{outline:none;border-color:var(--gold);box-sh
 .pay-stub summary{cursor:pointer;color:var(--gold-d);font-weight:700;padding:3px 0}
 .pay-stub pre{white-space:pre-wrap;word-break:break-all;background:#0d1424;color:#cfd6e6;border-radius:10px;padding:10px;font-size:10px;line-height:1.55;max-height:190px;overflow:auto;margin:5px 0 0;font-family:ui-monospace,Menlo,Consolas,monospace}
 
+/* ── 결과 공유 · 궁합 티저 ── */
+.share-row{display:flex;flex-direction:column;gap:5px;margin-top:7px;max-width:100%}
+.share-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:48px;padding:8px 10px;border-radius:14px;border:1px solid rgba(200,163,93,.6);background:#fbf6ea;color:var(--ink);font-size:14px;font-weight:800;font-family:inherit;line-height:1.3;letter-spacing:-0.01em;cursor:pointer;text-align:center;box-shadow:0 10px 20px -18px rgba(13,20,36,.6)}
+.share-btn:hover{border-color:var(--gold-d);background:#fff}
+.share-btn:active{transform:translateY(1px)}
+.share-hint{font-size:10.5px;color:var(--sub);line-height:1.5;text-align:center;word-break:keep-all}
+.chat .share-row{margin:0 11px 10px}
+.chat .share-btn{border-color:rgba(200,163,93,.55);background:rgba(200,163,93,.12);color:var(--gold-l);box-shadow:none}
+.chat .share-btn:hover{background:rgba(200,163,93,.22);border-color:var(--gold-l)}
+.chat .share-hint{color:#9ba5b8}
+
+.match-banner{background:linear-gradient(160deg,#fffdf7,#fbf4e4);border:1px solid rgba(200,163,93,.65);border-radius:16px;padding:13px 13px 11px;box-shadow:0 14px 28px -22px rgba(13,20,36,.55)}
+.match-banner .mb-kicker{font-size:10.5px;letter-spacing:.08em;color:var(--gold-d);font-weight:800}
+.match-banner h4{font-family:var(--serif);font-size:16.5px;color:var(--ink);margin:5px 0 0;line-height:1.4;letter-spacing:-0.02em;word-break:keep-all;overflow-wrap:anywhere}
+.match-banner .mb-score{display:inline-flex;align-items:baseline;gap:5px;flex-wrap:wrap;margin-top:8px;background:linear-gradient(160deg,#1b2843,#0d1424);color:var(--gold-l);border-radius:999px;padding:4px 11px;font-size:10.5px;font-weight:800;line-height:1.4}
+.match-banner .mb-score b{font-family:var(--serif);font-size:15px;color:#fff;line-height:1.1}
+.match-banner .mb-score span{font-size:10.5px;color:#d8d0be;font-weight:700}
+.match-banner .mb-line{font-size:12.5px;color:var(--ink-2);line-height:1.68;margin-top:8px;word-break:keep-all;overflow-wrap:anywhere}
+.match-banner .mb-line b{color:var(--ink)}
+.match-banner .mb-btn{display:block;width:100%;min-height:48px;margin-top:10px;padding:8px 10px;border:0;border-radius:12px;background:linear-gradient(180deg,#dcba7a,var(--gold) 58%,var(--gold-d));color:#172033;font-size:14px;font-weight:800;font-family:inherit;line-height:1.3;letter-spacing:-0.01em;cursor:pointer}
+.match-banner .mb-btn:active{transform:translateY(1px)}
+.match-banner .mb-fine{font-size:10px;color:var(--sub);line-height:1.55;margin-top:8px;word-break:keep-all}
+
+.chat-match{margin:2px 11px 10px;border:1px dashed rgba(200,163,93,.55);background:rgba(200,163,93,.09);border-radius:12px;padding:9px 11px;font-size:11.5px;color:#f0e5ca;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+.chat-match b{color:#fff}
+.chat-match button{display:block;margin-top:5px;border:0;background:none;padding:0;color:var(--gold-l);font-weight:800;font-size:12px;font-family:inherit;line-height:1.4;text-decoration:underline;text-underline-offset:2px;cursor:pointer;text-align:left}
+
 /* 토스트 */
 .sini-toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:120;background:#16223b;color:#fff;border:1px solid rgba(200,163,93,.6);border-radius:999px;padding:11px 16px;font-size:12.5px;font-weight:700;box-shadow:0 14px 30px -12px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100vw - 32px);text-align:center;line-height:1.4}
 .sini-toast.on{opacity:1;transform:translate(-50%,0)}
@@ -1402,7 +1429,8 @@ function ohaengDiag(p) {
   var chat = {
     ctx: null, ready: false, busy: false, msgs: [], history: [],
     lastModeErr: "", settingsOpen: false, payMethod: "KAKAOPAY", payAgree: false,
-    payProduct: null, mgOpen: true, mgResultShown: false
+    payProduct: null, mgOpen: true, mgResultShown: false,
+    match: null, lastShareUrl: ""
   };
 
   /* ─────────────── 만세력 컨텍스트 생성 ─────────────── */
@@ -1785,7 +1813,9 @@ function ohaengDiag(p) {
           '<button type="button" class="chat-gear" id="chat-gear" aria-expanded="false" aria-controls="ai-panel">⚙ 연동</button>' +
         '</div>' +
         '<div class="chat-mode sim" id="chat-mode"><i></i><span id="chat-mode-tx"></span></div>' +
+        '<div id="chat-match"></div>' +
         '<div class="chat-log" id="chat-log" aria-live="polite" aria-label="시니 상담 대화"></div>' +
+        shareRowHtml("chat-share", "친구가 링크로 들어오면 궁합 티저를 바로 봐요") +
         '<div class="chips-q" id="chat-chips" aria-label="추천 질문">' +
           '<button type="button" data-q="올해 이직해도 될까?">올해 이직해도 될까?</button>' +
           '<button type="button" data-q="내 연애운과 잘 맞는 상대는?">내 연애운과 잘 맞는 상대는?</button>' +
@@ -1812,6 +1842,7 @@ function ohaengDiag(p) {
       renderExtra();
     });
     updateModeLine();
+    updateChatMatch();
   }
 
   function greetingText(ctx) {
@@ -2229,8 +2260,160 @@ function ohaengDiag(p) {
     }
     updateBadge(); updateComposer(); renderExtra();
     if (prod.id === "mini") {
-      setTimeout(function () { var mg = $("mini-gg"); if (mg && mg.scrollIntoView) mg.scrollIntoView({ behavior: "smooth", block: "center" }); }, 150);
+      var pc = $("pane-chat");
+      if (pc && pc.hidden) showTab("chat");
+      setTimeout(function () { var mg = $("mini-gg"); if (mg && mg.scrollIntoView) mg.scrollIntoView({ behavior: "smooth", block: "center" }); }, 180);
     }
+  }
+
+  /* ─────────────── 결과 공유 · 궁합 바이럴 ─────────────── */
+  var SHARE_INVITE = "내 사주랑 너랑 찰떡인지 30초 만에 맞춰볼래?";
+  var EL_SAENG = { 목: "화", 화: "토", 토: "금", 금: "수", 수: "목" };
+
+  /* 공유 링크 파라미터(?match_day=계사&match_el=토&match_lack=화) 파싱 — 생년월일·이름 없이 일주·오행 힌트만 */
+  function parseMatchParams() {
+    var q = "";
+    try { q = String(window.location.search || "").replace(/^\?/, ""); } catch (e) { return null; }
+    if (!q) return null;
+    var kv = {};
+    q.split("&").forEach(function (pair) {
+      var i = pair.indexOf("="); if (i < 0) return;
+      try { kv[decodeURIComponent(pair.slice(0, i))] = decodeURIComponent(pair.slice(i + 1).replace(/\+/g, " ")); } catch (e) {}
+    });
+    var md = (kv.match_day || "").trim();
+    if (md.length !== 2) return null;
+    var s = STEM.indexOf(md.charAt(0)), b = BR.indexOf(md.charAt(1));
+    if (s < 0 || b < 0) return null;
+    var dayIdx = -1;
+    for (var i = 0; i < 60; i++) { if (i % 10 === s && i % 12 === b) { dayIdx = i; break; } }
+    if (dayIdx < 0) return null;
+    return {
+      day: md, dayIdx: dayIdx, stem: s,
+      el: OH.indexOf(kv.match_el) >= 0 ? kv.match_el : "",
+      lack: OH.indexOf(kv.match_lack) >= 0 ? kv.match_lack : ""
+    };
+  }
+
+  function sharePayload() {
+    var ctx = chat.ctx; if (!ctx) return null;
+    var base = String(window.location.href || "").split("#")[0].split("?")[0];
+    var url = base + "?match_day=" + encodeURIComponent(ctx.ilju.g) + "&match_el=" + encodeURIComponent(ctx.over) + "&match_lack=" + encodeURIComponent(ctx.lack);
+    var text = "🍀 무료 사주 봤는데 내 일주가 「" + ctx.ilju.g + "」래!\n" + SHARE_INVITE + "\n" + url;
+    return { url: url, text: text, day: ctx.ilju.g, el: ctx.over, lack: ctx.lack };
+  }
+
+  function copyShareLink(p) {
+    var done = function () { toast("공유 링크가 복사됐어요! 카톡에 붙여넣어 보세요"); };
+    var fallback = function () {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = p.text; ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.left = "-9999px"; ta.style.top = "0";
+        document.body.appendChild(ta); ta.select();
+        try { ta.setSelectionRange(0, ta.value.length); } catch (e2) {}
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e3) { ok = false; }
+        document.body.removeChild(ta);
+        if (ok) { done(); return; }
+      } catch (e) {}
+      toast("공유 링크를 복사하지 못했어요. 주소창의 링크를 복사해 보세요");
+    };
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      try { navigator.clipboard.writeText(p.text).then(done, fallback); return; } catch (e) {}
+    }
+    fallback();
+  }
+
+  function onShareClick() {
+    var p = sharePayload(); if (!p) return;
+    chat.lastShareUrl = p.url;
+    if (typeof navigator.share === "function") {
+      try {
+        navigator.share({ title: "시니파툼 무료 사주 · 궁합 초대", text: p.text, url: p.url }).then(function () {
+          toast("공유 완료! 친구가 링크로 궁합을 볼 수 있어요");
+        }, function (err) {
+          if (err && err.name === "AbortError") return;
+          copyShareLink(p);
+        });
+        return;
+      } catch (e) { /* 공유 시트 미지원 → 복사로 폴백 */ }
+    }
+    copyShareLink(p);
+  }
+
+  function elRel(a, b) {
+    if (a === b) return "비화";
+    if (EL_SAENG[a] === b || EL_SAENG[b] === a) return "상생";
+    return "상극";
+  }
+
+  function matchTeaser(ctx, m) {
+    if (!ctx || !m) return null;
+    var myEl = ctx.dayOh, frEl = STEM_OH[m.stem];
+    var rel = elRel(myEl, frEl);
+    var relTxt;
+    if (rel === "상생") {
+      relTxt = EL_SAENG[myEl] === frEl
+        ? "내 " + myEl + " 기운이 친구의 " + frEl + " 기운을 북돋아 주는 상생"
+        : "친구의 " + frEl + " 기운이 내 " + myEl + " 기운을 북돋아 주는 상생";
+    } else if (rel === "비화") {
+      relTxt = "같은 " + myEl + " 기운끼리 통하는 비화";
+    } else {
+      relTxt = "서로 다른 " + myEl + "·" + frEl + " 기운이 끌리고 맞춰 가는 상극(보완)";
+    }
+    var comp;
+    if (m.el && m.el === ctx.lack) comp = "친구의 강한 " + m.el + " 기운이 내가 부족한 " + ctx.lack + " 기운을 딱 채워 줘요.";
+    else if (m.lack && (ctx.oh[m.lack] || 0) >= 2) comp = "내 " + m.lack + " 기운 " + ctx.oh[m.lack] + "개가 친구가 부족한 " + m.lack + " 기운을 채워 줄 수 있어요.";
+    else if (m.el && m.el === ctx.over) comp = "둘 다 " + m.el + " 기운이 강해 에너지는 잘 맞으니, 고집이 부딪히면 한 박자 쉬어 가세요.";
+    else if (m.el) comp = "친구는 " + m.el + " 기운이 강하고 나는 " + ctx.over + " 기운이 강해, 서로 다른 만큼 배울 게 있는 사이예요.";
+    else comp = "상대 생년월일시를 넣으면 오행 보완까지 3줄로 풀어 드려요.";
+    var score = 60 + ({ 상생: 8, 비화: 6, 상극: 4 }[rel]) + (m.el && m.el === ctx.lack ? 10 : 0) + (m.lack && (ctx.oh[m.lack] || 0) >= 2 ? 6 : 0) - (m.el && m.el === ctx.over ? 2 : 0);
+    score = Math.max(58, Math.min(92, score));
+    var line = "<b>친구(일주 " + esc(m.day) + ")</b>와 <b>나(일간 " + esc(myEl) + ")</b>는 " + esc(relTxt) + "이에요. " + esc(comp);
+    return { rel: rel, relTxt: relTxt, comp: comp, line: line, score: score, friendEl: frEl, myEl: myEl };
+  }
+
+  function matchBannerHtml(t) {
+    var m = chat.match;
+    return '<div class="match-banner" id="match-banner">' +
+      '<div class="mb-kicker">💌 친구가 보낸 사주 궁합 초대</div>' +
+      '<h4>친구(일주 ' + esc(m.day) + ')와 내 사주 궁합 티저</h4>' +
+      '<div class="mb-score"><span>궁합 온도</span><b>' + t.score + '°</b><span>· ' + esc(t.rel) + '</span></div>' +
+      '<p class="mb-line">' + t.line + '</p>' +
+      '<button type="button" class="mb-btn" data-match-more>990원 1:1 미니 궁합 자세히 보기 →</button>' +
+      '<p class="mb-fine">공유 링크에는 생년월일·시간이 담기지 않았어요. 미니 궁합은 상대 생년월일시를 넣으면 오행 보완·일간 관계·점수를 3줄로 풀어 드려요.</p>' +
+    '</div>';
+  }
+
+  function renderMatchBanner() {
+    var pane = $("pane-result");
+    var old = $("r-match");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    if (!pane || !chat.match || !chat.ctx) return;
+    var t = matchTeaser(chat.ctx, chat.match);
+    if (!t) return;
+    var el = document.createElement("div");
+    el.className = "sec"; el.id = "r-match";
+    el.innerHTML = matchBannerHtml(t);
+    pane.insertBefore(el, pane.firstChild);
+  }
+
+  function updateChatMatch() {
+    var host = $("chat-match"); if (!host) return;
+    if (!chat.match || !chat.ctx) { host.innerHTML = ""; return; }
+    var t = matchTeaser(chat.ctx, chat.match);
+    if (!t) { host.innerHTML = ""; return; }
+    host.innerHTML = '<div class="chat-match" id="chat-match-banner">💌 <b>친구(일주 ' + esc(chat.match.day) + ')와의 궁합 티저</b> · ' + esc(t.rel) + ' · 궁합 온도 ' + t.score + '°' +
+      '<button type="button" data-match-more>990원 1:1 미니 궁합 자세히 보기 →</button></div>';
+  }
+
+  function shareRowHtml(id, hint) {
+    return '<div class="share-row" id="' + id + '">' +
+      '<button type="button" class="share-btn" data-share>' +
+        '<span aria-hidden="true">💌</span> 내 사주 공유하고 궁합 보기' +
+      '</button>' +
+      '<span class="share-hint">' + esc(hint) + '</span>' +
+    '</div>';
   }
 
   /* ─────────────── 토스트 ─────────────── */
@@ -2273,10 +2456,13 @@ function ohaengDiag(p) {
     } else {
       updateBadge(); updateComposer(); renderExtra();
     }
-    // 결과 탭 아래 '시니에게 이어서 질문하기' 버튼
+    updateChatMatch();
+    renderMatchBanner();
+    // 결과 탭 아래 '시니에게 이어서 질문하기' + '내 사주 공유하고 궁합 보기' 버튼
     var jump = $("r-jump");
     if (jump) {
-      jump.innerHTML = '<button type="button" class="jump-chat" id="jump-chat">💬 시니에게 이어서 질문하기 <span>' + (canAsk() ? "오늘 무료 1회" : "990원 단건") + ' →</span></button>';
+      jump.innerHTML = '<button type="button" class="jump-chat" id="jump-chat">💬 시니에게 이어서 질문하기 <span>' + (canAsk() ? "오늘 무료 1회" : "990원 단건") + ' →</span></button>' +
+        shareRowHtml("result-share", "생년월일 없이 일주·오행 힌트만 담긴 링크로 친구를 초대해요");
       var jb = $("jump-chat");
       if (jb) jb.addEventListener("click", function () { showTab("chat"); });
     }
@@ -2290,6 +2476,21 @@ function ohaengDiag(p) {
     var bg = $("pay-modal");
     if (bg && bg.classList.contains("on") && e.target === bg) closePayModal();
   });
+  // 공유 버튼 · 궁합 배너 버튼 (동적 렌더 후에도 동작하도록 위임)
+  document.addEventListener("click", function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    if (t.closest("[data-share]")) { e.preventDefault(); onShareClick(); return; }
+    var mm = t.closest("[data-match-more]");
+    if (mm) {
+      e.preventDefault();
+      if (usage.miniUnlocked) {
+        showTab("chat");
+        setTimeout(function () { var mg = $("mini-gg"); if (mg && mg.scrollIntoView) mg.scrollIntoView({ behavior: "smooth", block: "center" }); }, 260);
+      } else {
+        openPayModal("mini");
+      }
+    }
+  });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
       var bg = $("pay-modal");
@@ -2298,9 +2499,13 @@ function ohaengDiag(p) {
     }
   });
 
+  chat.match = parseMatchParams();
+
   // 디버그/검증용 훅
   window.SiniChat = {
-    state: function () { return { usage: usage, ai: ai, ctx: chat.ctx ? { key: chat.ctx.key, callName: chat.ctx.callName, dayStem: chat.ctx.dayStem, su: chat.ctx.su.sipseong, lack: chat.ctx.lack, over: chat.ctx.over } : null, busy: chat.busy }; },
+    state: function () { return { usage: usage, ai: ai, ctx: chat.ctx ? { key: chat.ctx.key, callName: chat.ctx.callName, dayStem: chat.ctx.dayStem, su: chat.ctx.su.sipseong, lack: chat.ctx.lack, over: chat.ctx.over, ilju: chat.ctx.ilju.g } : null, busy: chat.busy, lastShareUrl: chat.lastShareUrl || "", match: chat.match ? { day: chat.match.day, el: chat.match.el, lack: chat.match.lack } : null }; },
+    sharePayload: sharePayload,
+    matchTeaser: function () { return (chat.match && chat.ctx) ? matchTeaser(chat.ctx, chat.match) : null; },
     simulateReply: simulateReply,
     sajuContextText: sajuContextText,
     buildSystemPrompt: buildSystemPrompt,
