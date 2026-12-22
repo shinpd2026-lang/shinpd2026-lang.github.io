@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🥒 피클 처음 쓰는 사람도 바로 따라 하는 실전 가이드</title>
+<meta name="description" content="복잡한 세팅 없이, 채팅창에 그대로 복붙만 해보세요. 피클을 처음 써도 오늘 바로 써먹는 일상 활용 5가지와 작은 팁 3가지.">
+<meta property="og:title" content="🥒 피클 처음 쓰는 사람도 바로 따라 하는 실전 가이드">
+<meta property="og:description" content="복잡한 세팅 없이, 채팅창에 그대로 복붙만 해보세요. 피클을 처음 써도 오늘 바로 써먹는 일상 활용 5가지와 작은 팁 3가지.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shinpd2026-lang.github.io/pickle-guide/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="🥒 피클 처음 쓰는 사람도 바로 따라 하는 실전 가이드">
+<meta name="twitter:description" content="복잡한 세팅 없이, 채팅창에 그대로 복붙만 해보세요. 피클을 처음 써도 오늘 바로 써먹는 일상 활용 5가지와 작은 팁 3가지.">
+<meta name="theme-color" content="#1F7A4C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23EAF5EF'/%3E%3Ctext x='32' y='46' font-size='36' text-anchor='middle'%3E%F0%9F%A5%92%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --green:#1F7A4C;
+    --green-deep:#155C39;
+    --green-soft:#EAF5EF;
+    --green-softer:#F3FAF6;
+    --green-line:#CDE6D8;
+    --bg:#F7FAF8;
+    --card:#FFFFFF;
+    --ink:#17231D;
+    --sub:#54665D;
+    --line:#E2EEE7;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",Roboto,sans-serif;
+    font-size:16px;
+    line-height:1.7;
+    letter-spacing:-0.01em;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  a{color:var(--green);}
+  .page{max-width:760px;margin:0 auto;padding:20px 16px 48px;}
+
+  /* Hero */
+  .hero{
+    background:linear-gradient(180deg,#E7F4EC 0%,#FFFFFF 76%);
+    border:1px solid var(--green-line);
+    border-radius:24px;
+    padding:26px 20px 24px;
+    box-shadow:0 14px 40px -24px rgba(23,70,49,.35);
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:6px;
+    margin:0 0 14px;padding:6px 12px;border-radius:999px;
+    background:var(--green);color:#fff;
+    font-size:12.5px;font-weight:800;letter-spacing:.08em;line-height:1.3;
+  }
+  h1{
+    margin:0 0 12px;
+    font-size:clamp(24px,5.8vw,36px);
+    line-height:1.34;
+    letter-spacing:-0.03em;
+    font-weight:800;
+  }
+  .hero-sub{
+    margin:0 0 20px;
+    font-size:clamp(15.5px,3.8vw,17.5px);
+    line-height:1.65;
+    color:var(--sub);
+  }
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;min-height:56px;padding:14px 18px;
+    border:none;border-radius:14px;
+    font-family:inherit;font-size:16.5px;font-weight:800;letter-spacing:-0.02em;
+    text-align:center;text-decoration:none;cursor:pointer;
+    transition:transform .08s ease, background .15s ease;
+  }
+  .btn-primary{
+    background:var(--green);color:#fff;
+    box-shadow:0 10px 22px -10px rgba(31,122,76,.65);
+  }
+  .btn-primary:hover{background:var(--green-deep);}
+  .btn-primary:active{transform:scale(.99);}
+  .btn:focus-visible{outline:3px solid #8ED0AE;outline-offset:3px;}
+  .cta-note{
+    margin:12px 0 0;
+    font-size:13.5px;line-height:1.6;color:var(--sub);
+    text-align:center;
+  }
+  .url{font-weight:700;word-break:break-all;}
+  .toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;}
+  .toc a{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:7px 12px;border-radius:999px;
+    background:#fff;border:1px solid var(--green-line);
+    color:var(--green-deep);
+    font-size:13.5px;font-weight:700;line-height:1.3;text-decoration:none;
+  }
+  .toc a:hover{background:var(--green-softer);}
+
+  /* Sections */
+  .section{margin-top:34px;}
+  .section-head{
+    display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+    margin:0 0 10px;padding:0 4px;
+  }
+  .section-tag{
+    flex:0 0 auto;
+    padding:4px 10px;border-radius:999px;
+    background:var(--green-soft);border:1px solid var(--green-line);
+    color:var(--green);
+    font-size:12px;font-weight:800;letter-spacing:.1em;line-height:1.4;white-space:nowrap;
+  }
+  .section-title{
+    margin:0;
+    font-size:clamp(20px,4.6vw,25px);
+    line-height:1.35;letter-spacing:-0.025em;font-weight:800;
+  }
+  .section-desc{
+    margin:0 0 16px;padding:0 4px;
+    font-size:15px;line-height:1.65;color:var(--sub);
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px 18px;
+    box-shadow:0 6px 22px -18px rgba(23,70,49,.35);
+  }
+
+  /* Step 0 */
+  .steps{list-style:none;margin:0;padding:0;display:grid;gap:13px;counter-reset:step;}
+  .steps li{
+    display:flex;gap:12px;align-items:flex-start;
+    counter-increment:step;
+  }
+  .steps li::before{
+    content:counter(step);
+    flex:0 0 28px;height:28px;margin-top:1px;
+    display:flex;align-items:center;justify-content:center;
+    border-radius:50%;
+    background:var(--green);color:#fff;
+    font-size:14px;font-weight:800;line-height:1;
+  }
+  .step-body{flex:1;min-width:0;font-size:15.3px;line-height:1.68;}
+  .step-body strong{font-weight:800;color:var(--ink);}
+  .step-link{display:inline-block;margin-top:2px;font-size:14.5px;word-break:break-all;}
+  .small-note{margin:14px 0 0;font-size:13.3px;line-height:1.6;color:var(--sub);}
+  .callout{
+    display:flex;gap:10px;align-items:flex-start;
+    margin:16px 0 0;padding:14px;
+    background:var(--green-soft);
+    border:1px solid var(--green-line);
+    border-radius:14px;
+    font-size:14.4px;line-height:1.68;color:#1E4A35;
+  }
+  .callout .ico{flex:0 0 auto;font-size:18px;line-height:1.4;}
+  .callout strong{font-weight:800;color:var(--green-deep);}
+
+  /* Use cards */
+  .use-card + .use-card{margin-top:14px;}
+  .use-head{display:flex;align-items:center;gap:12px;margin-bottom:8px;}
+  .use-num{
+    flex:0 0 auto;
+    display:inline-flex;align-items:center;justify-content:center;
+    width:38px;height:38px;border-radius:12px;
+    background:var(--green-soft);border:1px solid var(--green-line);
+    color:var(--green);font-size:14.5px;font-weight:800;letter-spacing:.02em;
+  }
+  .use-title{
+    margin:0;min-width:0;
+    font-size:18px;line-height:1.4;letter-spacing:-0.02em;font-weight:800;
+  }
+  .use-desc{margin:0 0 14px;font-size:14.8px;line-height:1.65;color:var(--sub);}
+  .cmd{
+    margin:0;padding:14px 15px 14px 16px;
+    background:var(--green-softer);
+    border:1px solid var(--green-line);
+    border-left:4px solid var(--green);
+    border-radius:12px;
+    font-size:15.5px;line-height:1.7;font-weight:600;letter-spacing:-0.01em;color:#152B20;
+    word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .cmd-actions{
+    display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;
+    margin-top:12px;
+  }
+  .copy-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:44px;padding:9px 16px;
+    border:none;border-radius:11px;
+    background:var(--green);color:#fff;
+    font-family:inherit;font-size:14.5px;font-weight:800;letter-spacing:-0.01em;
+    cursor:pointer;white-space:nowrap;
+    transition:background .15s ease, transform .08s ease;
+  }
+  .copy-btn:hover{background:var(--green-deep);}
+  .copy-btn:active{transform:scale(.98);}
+  .copy-btn.copied{background:#0F5132;}
+  .copy-btn:focus-visible{outline:3px solid #8ED0AE;outline-offset:2px;}
+  .cmd-hint{flex:1 1 210px;min-width:0;font-size:13.5px;line-height:1.55;color:var(--sub);}
+
+  /* Mid CTA */
+  .mid-cta{
+    margin-top:30px;padding:24px 18px;
+    background:linear-gradient(180deg,#EFF9F3 0%,#FFFFFF 100%);
+    border:1px solid var(--green-line);
+    border-radius:22px;
+    text-align:center;
+  }
+  .mid-cta h2{
+    margin:0 0 8px;
+    font-size:clamp(19px,4.4vw,23px);line-height:1.4;letter-spacing:-0.025em;font-weight:800;
+  }
+  .mid-cta p{margin:0 0 18px;font-size:14.8px;line-height:1.65;color:var(--sub);}
+  .url-copy{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;
+    margin:14px 0 0;padding:10px 12px;
+    background:#fff;border:1px solid var(--green-line);border-radius:12px;
+  }
+  .url-copy .url{font-size:14px;color:var(--ink);}
+  .copy-btn.ghost{
+    min-height:40px;padding:8px 14px;
+    background:#fff;color:var(--green-deep);
+    border:1.5px solid var(--green);
+  }
+  .copy-btn.ghost:hover{background:var(--green-soft);}
+  .copy-btn.ghost.copied{background:var(--green);color:#fff;border-color:var(--green);}
+
+  /* Tips */
+  .tips{display:grid;grid-template-columns:1fr;gap:12px;}
+  @media (min-width:640px){
+    .tips{grid-template-columns:repeat(3,1fr);}
+  }
+  .tip{
+    padding:18px 16px;
+    background:#fff;border:1px solid var(--line);border-radius:16px;
+    box-shadow:0 6px 22px -18px rgba(23,70,49,.35);
+  }
+  .tip-emoji{display:block;margin-bottom:10px;font-size:24px;line-height:1;}
+  .tip h3{margin:0 0 6px;font-size:16px;line-height:1.42;letter-spacing:-0.02em;font-weight:800;}
+  .tip p{margin:0;font-size:14.3px;line-height:1.65;color:var(--sub);}
+
+  /* FAQ */
+  .faq{display:grid;gap:12px;}
+  .faq-item{
+    padding:18px 16px;
+    background:#fff;border:1px solid var(--line);border-radius:16px;
+    box-shadow:0 6px 22px -18px rgba(23,70,49,.35);
+  }
+  .faq-q{
+    display:flex;gap:8px;align-items:flex-start;
+    margin:0 0 8px;
+    font-size:16px;line-height:1.45;letter-spacing:-0.02em;font-weight:800;
+  }
+  .faq-q .q{flex:0 0 auto;color:var(--green);font-weight:800;}
+  .faq-a{margin:0;font-size:14.8px;line-height:1.72;color:#33443B;}
+
+  /* End CTA */
+  .end-cta{
+    margin-top:32px;padding:28px 18px 24px;
+    border-radius:24px;
+    background:linear-gradient(160deg,#1F7A4C 0%,#155C39 100%);
+    color:#fff;text-align:center;
+    box-shadow:0 18px 40px -22px rgba(21,92,57,.8);
+  }
+  .end-cta h2{
+    margin:0 0 8px;
+    font-size:clamp(20px,4.6vw,25px);line-height:1.38;letter-spacing:-0.025em;font-weight:800;
+  }
+  .end-cta p{margin:0 0 18px;font-size:15px;line-height:1.65;color:rgba(255,255,255,.9);}
+  .end-cta .btn-primary{background:#fff;color:var(--green-deep);box-shadow:none;}
+  .end-cta .btn-primary:hover{background:#EAF5EF;}
+  .end-cta .url{
+    display:inline-block;margin-top:12px;
+    font-size:13.5px;color:rgba(255,255,255,.86);
+    text-decoration:underline;text-underline-offset:3px;
+  }
+
+  /* Footer */
+  .footer{margin-top:26px;padding:0 4px 8px;text-align:center;}
+  .share-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:48px;padding:10px 20px;
+    border:1.5px solid var(--green);border-radius:999px;
+    background:#fff;color:var(--green-deep);
+    font-family:inherit;font-size:15px;font-weight:800;letter-spacing:-0.01em;
+    cursor:pointer;transition:background .15s ease, color .15s ease;
+  }
+  .share-btn:hover{background:var(--green-soft);}
+  .share-btn.copied{background:var(--green);color:#fff;}
+  .share-btn:focus-visible{outline:3px solid #8ED0AE;outline-offset:2px;}
+  .author{margin:16px 0 0;font-size:14.5px;line-height:1.7;color:var(--sub);}
+  .author a{font-weight:800;text-decoration:none;}
+  .author a:hover{text-decoration:underline;}
+  .fineprint{margin:14px 0 0;font-size:12.8px;line-height:1.65;color:#7B8B83;}
+
+  /* Toast */
+  #toast{
+    position:fixed;left:50%;bottom:22px;
+    transform:translate(-50%,16px);
+    width:max-content;max-width:calc(100vw - 32px);
+    padding:12px 18px;
+    background:#17231D;color:#fff;
+    border-radius:16px;
+    font-size:14.5px;font-weight:600;line-height:1.5;text-align:center;
+    box-shadow:0 12px 30px -8px rgba(0,0,0,.4);
+    opacity:0;pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease;
+    z-index:99;
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0);}
+
+  @media (min-width:640px){
+    .page{padding:36px 24px 64px;}
+    .hero{padding:34px 30px 28px;}
+    .card{padding:24px 24px;}
+    .mid-cta{padding:28px 26px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 헤더 -->
+  <header class="hero">
+    <span class="eyebrow">🥒 PICKLE 실전 가이드</span>
+    <h1>🥒 피클 처음 쓰는 사람도 바로 따라 하는 실전 가이드</h1>
+    <p class="hero-sub">복잡한 세팅 없이, 채팅창에 그대로 복붙만 해보세요.</p>
+
+    <a class="btn btn-primary" href="https://pickle.com/i/42245NDWPPMB" target="_blank" rel="noopener">피클 시작하고 무료 한도 티켓 받기</a>
+    <p class="cta-note">한국에서는 무료로 쓸 수 있고, 유료 요금제는 따로 없어요.<br>초대 링크로 가입을 마치면 <strong>나와 친구 모두</strong> 전체 초기화 티켓을 받아요.</p>
+
+    <nav class="toc" aria-label="목차">
+      <a href="#start">① 시작하기</a>
+      <a href="#uses">② 일상 활용 5가지</a>
+      <a href="#tips">③ 작은 팁 3가지</a>
+      <a href="#faq">④ FAQ</a>
+    </nav>
+  </header>
+
+  <!-- Step 0 -->
+  <section class="section" id="start">
+    <div class="section-head">
+      <span class="section-tag">STEP 0</span>
+      <h2 class="section-title">피클 시작하기</h2>
+    </div>
+    <div class="card">
+      <ol class="steps">
+        <li>
+          <div class="step-body">
+            <strong>초대 링크를 폰에서 열어요.</strong><br>
+            <a class="step-link url" href="https://pickle.com/i/42245NDWPPMB" target="_blank" rel="noopener">https://pickle.com/i/42245NDWPPMB</a>
+          </div>
+        </li>
+        <li>
+          <div class="step-body">
+            <strong>휴대폰 번호를 입력하고 앱을 설치해요.</strong><br>
+            앱스토어나 플레이스토어에서 ‘피클: 나만의 AI 에이전트’를 찾으면 돼요.
+          </div>
+        </li>
+        <li>
+          <div class="step-body">
+            <strong>같은 번호로 인증하고 이름·생년월일을 넣으면 준비 끝.</strong><br>
+            피클의 모습과 이름, 목소리를 정하면 바로 대화를 시작할 수 있어요.
+          </div>
+        </li>
+      </ol>
+
+      <div class="callout">
+        <span class="ico" aria-hidden="true">🎟️</span>
+        <div>
+          <strong>초대 링크로 가입을 마치면 양쪽 모두 ‘전체 초기화 티켓’을 받아요.</strong>
+          받는 장수는 앱의 초대 화면에 표시돼요. 하루 사용량 한도는 매일 새벽 4시에 0%로 돌아가고, 전체 초기화 티켓을 쓰면 그날 한도를 바로 되돌릴 수 있어요.
+        </div>
+      </div>
+
+      <p class="small-note">만 18세 이상만 가입할 수 있어요. 초대 링크는 남은 자리가 다 차면 닫힐 수 있어요.</p>
+    </div>
+  </section>
+
+  <!-- 활용 5가지 -->
+  <section class="section" id="uses">
+    <div class="section-head">
+      <span class="section-tag">5 USES</span>
+      <h2 class="section-title">바로 복붙해서 쓰는 일상 활용 5가지</h2>
+    </div>
+    <p class="section-desc">아래 문장을 그대로 복사해서 피클 채팅창에 붙여넣어 보세요. <strong>[ ]</strong> 안에는 내 상황에 맞게 바꿔 넣으면 돼요.</p>
+
+    <article class="card use-card">
+      <div class="use-head">
+        <span class="use-num" aria-hidden="true">01</span>
+        <h3 class="use-title">아침 7시 날씨·중요 메일 브리핑</h3>
+      </div>
+      <p class="use-desc">눈 뜨자마자 폰을 뒤지는 대신, 날씨·미세먼지·꼭 볼 메일만 3줄로 받아요.</p>
+      <p class="cmd" id="cmd1">매일 아침 7시 10분에 내 위치 날씨랑 미세먼지, 밤새 온 메일 중 꼭 봐야 할 것만 3줄로 정리해서 알려줘.</p>
+      <div class="cmd-actions">
+        <button class="copy-btn" type="button" data-copy="cmd1">명령어 복사</button>
+        <span class="cmd-hint">시간은 ‘7시 10분’ 자리를 바꿔도 돼요. 메일을 한 번 연결해 두면 계속 챙겨줘요.</span>
+      </div>
+    </article>
+
+    <article class="card use-card">
+      <div class="use-head">
+        <span class="use-num" aria-hidden="true">02</span>
+        <h3 class="use-title">귀찮은 식당·병원 영업시간 확인 &amp; 전화 예약</h3>
+      </div>
+      <p class="use-desc">주말에 갈 곳, 전화해야 알 수 있는 일을 대신 맡겨요. 영업시간·주차·아기 의자까지 비교해서 알려줘요.</p>
+      <p class="cmd" id="cmd2">이번 주말에 갈 만한 [지역] 근처 [메뉴] 식당 3곳 찾아줘. 영업시간, 주차 여부, 아기 의자 있는지도 같이 비교해주고 예약 필요하면 물어봐 줘.</p>
+      <div class="cmd-actions">
+        <button class="copy-btn" type="button" data-copy="cmd2">명령어 복사</button>
+        <span class="cmd-hint">[지역]과 [메뉴]만 바꿔 넣으세요. 예약이 필요하면 조건을 먼저 물어보고, 확인되면 전화를 걸어요.</span>
+      </div>
+    </article>
+
+    <article class="card use-card">
+      <div class="use-head">
+        <span class="use-num" aria-hidden="true">03</span>
+        <h3 class="use-title">매일 경품·이벤트 챙기고 체크리스트 만들기</h3>
+      </div>
+      <p class="use-desc">여기저기 흩어진 이벤트를 매일 아침 한 화면에서 볼 수 있게 정리해요.</p>
+      <p class="cmd" id="cmd3">내가 자주 보는 경품·이벤트 사이트 알려줄게. 매일 아침 새 이벤트만 모아서 체크할 수 있는 간단한 대시보드로 정리해 줘.</p>
+      <div class="cmd-actions">
+        <button class="copy-btn" type="button" data-copy="cmd3">명령어 복사</button>
+        <span class="cmd-hint">자주 보는 사이트 주소를 두세 개 같이 적어주면 더 정확하게 모아줘요.</span>
+      </div>
+    </article>
+
+    <article class="card use-card">
+      <div class="use-head">
+        <span class="use-num" aria-hidden="true">04</span>
+        <h3 class="use-title">최저가 비교 &amp; 여행·나들이 동선 짜기</h3>
+      </div>
+      <p class="use-desc">사고 싶은 물건, 가고 싶은 곳을 표로 한눈에 비교해요.</p>
+      <p class="cmd" id="cmd4">[상품명 또는 여행지] 알아보는 중인데, 지금 최저가나 동선 비교해서 표로 깔끔하게 정리해 줘. 내가 결정할 것만 골라서 물어봐 줘.</p>
+      <div class="cmd-actions">
+        <button class="copy-btn" type="button" data-copy="cmd4">명령어 복사</button>
+        <span class="cmd-hint">가격은 확인하는 시점에 따라 달라질 수 있어요. 결정 직전에 한 번 더 확인해 보세요.</span>
+      </div>
+    </article>
+
+    <article class="card use-card">
+      <div class="use-head">
+        <span class="use-num" aria-hidden="true">05</span>
+        <h3 class="use-title">안 쓰는 구독·반복 업무 정리 요청</h3>
+      </div>
+      <p class="use-desc">매달 빠져나가는 돈을 한 번에 훑어요. 해지할 것을 고르면 다음 방법까지 이어서 안내해요.</p>
+      <p class="cmd" id="cmd5">내가 최근 결제한 메일이랑 영수증 훑어서 매달 빠져나가는 구독 서비스 정리해 줘. 해지할 거 고르면 다음 방법도 안내해 줘.</p>
+      <div class="cmd-actions">
+        <button class="copy-btn" type="button" data-copy="cmd5">명령어 복사</button>
+        <span class="cmd-hint">메일을 연결해 두면 결제 내역을 찾기 쉬워요. 실제 진행 전에는 한 번 더 확인해요.</span>
+      </div>
+    </article>
+  </section>
+
+  <!-- 중간 CTA -->
+  <section class="mid-cta" aria-label="피클 시작하기">
+    <h2>읽기만 하면 아깝죠. 지금 바로 시작해 보세요.</h2>
+    <p>아침 브리핑 한 줄이면 충분해요. 어렵게 시작하지 않아도 돼요.</p>
+    <a class="btn btn-primary" href="https://pickle.com/i/42245NDWPPMB" target="_blank" rel="noopener">피클 시작하고 무료 한도 티켓 받기</a>
+    <div class="url-copy">
+      <span class="url">https://pickle.com/i/42245NDWPPMB</span>
+      <button class="copy-btn ghost" type="button" data-copy="invite">초대 링크 복사</button>
+    </div>
+  </section>
+
+  <!-- 팁 3가지 -->
+  <section class="section" id="tips">
+    <div class="section-head">
+      <span class="section-tag">TIPS</span>
+      <h2 class="section-title">잘 쓰는 작은 팁 3가지</h2>
+    </div>
+    <div class="tips">
+      <div class="tip">
+        <span class="tip-emoji" aria-hidden="true">💬</span>
+        <h3>말로 툭 던져도 돼요</h3>
+        <p>길게 설명할 필요 없어요. “내일 우산 챙겨야 해?”처럼 평소 말하듯 던지면 돼요.</p>
+      </div>
+      <div class="tip">
+        <span class="tip-emoji" aria-hidden="true">📸</span>
+        <h3>결과 화면은 캡처해서 보내요</h3>
+        <p>마음에 안 드는 부분이 있으면 화면을 캡처해서 보내세요. 잘린 부분이나 오타까지 같이 짚어서 고쳐줘요.</p>
+      </div>
+      <div class="tip">
+        <span class="tip-emoji" aria-hidden="true">🌙</span>
+        <h3>규칙은 한 줄로 정해둬요</h3>
+        <p>“밤 10시부터 아침 7시까지는 알림 보내지 마.” “매일 아침 7시 10분에 브리핑해 줘.” 한 번 말해두면 그대로 지켜요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="section-head">
+      <span class="section-tag">FAQ</span>
+      <h2 class="section-title">많이 묻는 것 3가지</h2>
+    </div>
+    <div class="faq">
+      <div class="faq-item">
+        <p class="faq-q"><span class="q">Q.</span> 돈 드나요?</p>
+        <p class="faq-a">한국에서는 모든 계정이 무료고, 따로 사는 유료 요금제는 없어요. 대신 하루 사용량 한도가 있고 매일 새벽 4시에 0%로 돌아가요. 한도를 다 썼는데 급하면 초기화 티켓을 쓰면 되는데, 그 티켓은 초대 링크로 친구가 가입을 마치면 양쪽 모두 받을 수 있어요. 앱에서 티켓을 사는 방법도 있어요.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q"><span class="q">Q.</span> 전화는 내 번호로 가나요?</p>
+        <p class="faq-a">아니요, 내 010 번호가 아니라 피클 쪽 번호로 걸려요. 통화 첫머리에 피클이 AI 비서라고 먼저 밝히고, 통화 기록은 앱 메뉴의 ‘추가 대화’에 남아요. 중요한 예약이라면 온라인 예약이나 직접 거는 전화도 함께 준비해 두면 안전해요.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q"><span class="q">Q.</span> 처음에 뭘 연결하면 좋아요?</p>
+        <p class="faq-a">아무것도 연결하지 않고 채팅만으로도 쓸 수 있어요. 위 예시를 그대로 해보고 싶다면 메일(지메일, 네이버 메일 등)과 위치를 연결해 두면 아침 브리핑에 바로 쓸 수 있고, 휴대폰 주소록을 연결하면 지인에게 전화할 때 번호를 찾기 쉬워요. 연결은 ‘나의 피클’ 탭의 ‘피클에 연결된 앱 및 서비스’에서 하고, 언제든 켜고 끌 수 있어요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 하단 CTA -->
+  <section class="end-cta" aria-label="피클 시작하기">
+    <h2>🥒 오늘 하나만 맡겨보세요</h2>
+    <p>아침 브리핑부터 시작해 보세요. 채팅창에 복붙 한 번이면 돼요.</p>
+    <a class="btn btn-primary" href="https://pickle.com/i/42245NDWPPMB" target="_blank" rel="noopener">피클 시작하고 무료 한도 티켓 받기</a>
+    <a class="url" href="https://pickle.com/i/42245NDWPPMB" target="_blank" rel="noopener">https://pickle.com/i/42245NDWPPMB</a>
+  </section>
+
+  <!-- 푸터 -->
+  <footer class="footer">
+    <button class="share-btn" type="button" data-copy="share">이 가이드 공유하기</button>
+    <p class="author">만든 사람 <a href="https://www.threads.com/@dominic.k_" target="_blank" rel="noopener">Threads @dominic.k_</a></p>
+    <p class="fineprint">피클의 요금·사용 한도·화면 구성은 앱 업데이트에 따라 달라질 수 있어요. 자세한 내용은 앱 안내와 공식 도움말을 확인해 주세요.</p>
+  </footer>
+
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var INVITE_URL = 'https://pickle.com/i/42245NDWPPMB';
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2300);
+  }
+
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-999px';
+    ta.style.left = '-999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text){
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('[data-copy]') : null;
+    if (!btn) return;
+
+    var key = btn.getAttribute('data-copy');
+    var text = '';
+    var okMsg = '';
+    if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+    var label = btn.dataset.label;
+
+    if (key === 'invite') {
+      text = INVITE_URL;
+      okMsg = '초대 링크를 복사했어요!';
+    } else if (key === 'share') {
+      text = window.location.href;
+      okMsg = '가이드 링크를 복사했어요!';
+    } else {
+      var el = document.getElementById(key);
+      if (!el) return;
+      text = el.textContent.trim();
+      okMsg = '명령어를 복사했어요. 피클 채팅창에 붙여넣어 보세요!';
+    }
+
+    copyText(text).then(function(ok){
+      if (!ok) {
+        showToast('복사가 안 됐어요. 문장을 길게 눌러 직접 복사해 주세요.');
+        return;
+      }
+      showToast(okMsg);
+      btn.classList.add('copied');
+      btn.textContent = key === 'share' ? '링크 복사됨 ✓' : '복사됨 ✓';
+      clearTimeout(btn._t);
+      btn._t = setTimeout(function(){
+        btn.classList.remove('copied');
+        btn.textContent = btn.dataset.label;
+      }, 1900);
+    });
+  });
+})();
+</script>
+</body>
+</html>
