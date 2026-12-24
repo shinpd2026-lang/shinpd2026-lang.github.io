@@ -1374,7 +1374,7 @@ function ohaengDiag(p) {
     }
   };
   var PAY_PROVIDERS = {
-    KAKAOPAY: "카카오페이", NAVERPAY: "네이버페이", TOSSPAY: "토스페이", CARD: "카드"
+    KAKAOPAY: "카카오페이", NAVERPAY: "네이버페이", TOSSPAY: "토스페이", CARD: "이지페이(KICC) 카드"
   };
 
   /* ─────────────── 캐릭터 아바타 (SVG) ─────────────── */
@@ -1408,6 +1408,7 @@ function ohaengDiag(p) {
   var usage = { date: todayStr(), freeUsed: 0, credits: 0, miniUnlocked: false, orders: [] };
   var DEFAULT_STORE_ID = "store-71e8356f-dec1-45bc-8787-9a8eff2a8484";
   var DEFAULT_CHANNEL_KEY = "channel-key-49d5cf5b-b278-4ff8-b645-19f3e89f3f14"; /* 포트원 테스트 채널 · 카카오페이(TC0ONETIME) — 실계약 후 실연동 채널키로 교체 */
+  var KICC_CHANNEL_KEY = "channel-key-e227902b-606b-47ed-9a4f-e28572c257f2"; /* 포트원 테스트 채널 · 이지페이(KICC) MID T0022470 (kicc_v2) — 실계약 후 실연동 채널키로 교체 */
   var DEFAULT_WORKER_URL = "https://sini-fatum-ai.shinpd2026.workers.dev";
   var ai = { mode: "worker", model: "gemini-3.5-flash-lite", geminiKey: "", workerUrl: DEFAULT_WORKER_URL, workerKey: "", storeId: DEFAULT_STORE_ID, channelKey: DEFAULT_CHANNEL_KEY, customModel: "" };
 
@@ -1943,7 +1944,7 @@ function ohaengDiag(p) {
         '<button type="button" class="pw1" data-buy="chat5"><span>990원으로 추가 질문 5회 열기<small>결제 즉시 이용 · 이용기간 결제일로부터 30일</small></span><em>990원 →</em></button>' +
         '<button type="button" class="pw2" data-buy="mini"><span>990원 1:1 사주·궁합 미니 풀이 보기<small>결제 즉시 열람 · 상대 생년월일시로 궁합 확인</small></span><em>990원 →</em></button>' +
       '</div>' +
-      '<div class="pw-note">결제는 포트원(PortOne) v2 · 카카오페이·네이버페이·토스페이·카드. 결제 전 <button type="button" data-policy="refund">취소·환불 규정</button>을 꼭 확인해 주세요.</div>' +
+      '<div class="pw-note">결제는 포트원(PortOne) v2 · 카카오페이·네이버페이·토스페이·카드(이지페이 KICC). 결제 전 <button type="button" data-policy="refund">취소·환불 규정</button>을 꼭 확인해 주세요.</div>' +
     '</div>';
   }
   function settingsHtml() {
@@ -2165,16 +2166,18 @@ function ohaengDiag(p) {
 
   /* ─────────────── 결제 모달 (포트원 v2 스텁) ─────────────── */
   function portoneParams(prod, method) {
+    var isCard = method === "CARD"; /* 카드 결제는 이지페이(KICC) 테스트 채널, 간편결제는 카카오페이 테스트 채널 */
     var p = {
       storeId: ai.storeId || DEFAULT_STORE_ID,
-      channelKey: ai.channelKey || DEFAULT_CHANNEL_KEY,
+      channelKey: isCard ? KICC_CHANNEL_KEY : (ai.channelKey || DEFAULT_CHANNEL_KEY),
       paymentId: "sini-" + prod.id + "-" + Date.now().toString(36) + Math.floor(Math.random() * 900 + 100),
       orderName: prod.name,
-      totalAmount: { currency: "CURRENCY_KRW", amount: prod.price },
-      payMethod: method === "CARD" ? "CARD" : "EASY_PAY",
+      totalAmount: prod.price,
+      currency: "KRW",
+      payMethod: isCard ? "CARD" : "EASY_PAY",
       customData: { productId: prod.id, sajuKey: chat.ctx ? chat.ctx.key : "", source: "sini_webapp_v2" }
     };
-    if (method !== "CARD") p.easyPay = { easyPayProvider: method };
+    if (!isCard) p.easyPay = { easyPayProvider: method };
     return p;
   }
   function openPayModal(prodId) {

@@ -912,7 +912,7 @@ table.spec tr:last-child th, table.spec tr:last-child td{border-bottom:0}
         </details>
         <details>
           <summary>결제 수단은 무엇인가요?</summary>
-          <div class="a">990원 단건 상품은 포트원(PortOne)을 통한 카카오페이·네이버페이·토스페이·신용·체크카드 결제를 지원합니다. PDF 리포트는 그로블 보안 결제 또는 웹앱 결제로 진행됩니다.</div>
+          <div class="a">990원 단건 상품은 포트원(PortOne)을 통한 카카오페이·네이버페이·토스페이·신용·체크카드(이지페이 KICC) 결제를 지원합니다. PDF 리포트는 그로블 보안 결제 또는 웹앱 결제로 진행됩니다.</div>
         </details>
       </div>
     </div>
@@ -1123,13 +1123,14 @@ table.spec tr:last-child th, table.spec tr:last-child td{border-bottom:0}
 
 (function () {
   var STORE_ID = "store-71e8356f-dec1-45bc-8787-9a8eff2a8484";
-  var CHANNEL_KEY = "channel-key-49d5cf5b-b278-4ff8-b645-19f3e89f3f14";
+  var CHANNEL_KEY = "channel-key-49d5cf5b-b278-4ff8-b645-19f3e89f3f14"; /* 카카오페이 테스트 채널(TC0ONETIME) */
+  var KICC_CHANNEL_KEY = "channel-key-e227902b-606b-47ed-9a4f-e28572c257f2"; /* 이지페이(KICC) 테스트 채널 · MID T0022470 (kicc_v2) — 실계약 후 실연동 channelKey로 교체 */
   var PRODUCTS = {
     chat5: { id: "chat5", kind: "단건 이용권", name: "캐릭터 AI 사주 상담 5회권", price: 990, term: "결제 즉시 웹앱 이용 · 이용기간 결제일로부터 30일" },
     mini:  { id: "mini",  kind: "단건 리포트", name: "1:1 사주·궁합 미니 풀이", price: 990, term: "결제 즉시 웹앱 열람 · 열람기간 결제일로부터 30일" }
   };
-  var PROVIDERS = { KAKAOPAY: "카카오페이", NAVERPAY: "네이버페이", TOSSPAY: "토스페이", CARD: "신용·체크카드" };
-  var curProd = null, curMethod = "TOSSPAY", agreed = false;
+  var PROVIDERS = { KAKAOPAY: "카카오페이", NAVERPAY: "네이버페이", TOSSPAY: "토스페이", CARD: "이지페이(KICC) 카드" };
+  var curProd = null, curMethod = "CARD", agreed = false;
 
   function bg() { return document.getElementById("pay-modal"); }
   function closePay() { var el = bg(); if (el) { el.classList.remove("on"); el.innerHTML = ""; } document.body.style.overflow = ""; }
@@ -1168,16 +1169,18 @@ table.spec tr:last-child th, table.spec tr:last-child td{border-bottom:0}
     document.getElementById("direct-pay-go").addEventListener("click", function () {
       if (!agreed) return;
       var btn = this;
+      var isCard = curMethod === "CARD"; /* 카드 결제는 이지페이(KICC) 테스트 채널, 간편결제는 카카오페이 테스트 채널 */
       var params = {
         storeId: STORE_ID,
-        channelKey: CHANNEL_KEY,
+        channelKey: isCard ? KICC_CHANNEL_KEY : CHANNEL_KEY,
         paymentId: "sini-" + curProd.id + "-" + Date.now().toString(36) + Math.floor(Math.random() * 900 + 100),
         orderName: curProd.name,
-        totalAmount: { currency: "CURRENCY_KRW", amount: curProd.price },
-        payMethod: curMethod === "CARD" ? "CARD" : "EASY_PAY",
+        totalAmount: curProd.price,
+        currency: "KRW",
+        payMethod: isCard ? "CARD" : "EASY_PAY",
         customData: { productId: curProd.id, source: "sini_landing_v2" }
       };
-      if (curMethod !== "CARD") params.easyPay = { easyPayProvider: curMethod };
+      if (!isCard) params.easyPay = { easyPayProvider: curMethod };
       if (window.PortOne && typeof window.PortOne.requestPayment === "function") {
         btn.disabled = true; btn.textContent = "결제창 여는 중…";
         window.PortOne.requestPayment(params).then(function (resp) {
@@ -1202,7 +1205,7 @@ table.spec tr:last-child th, table.spec tr:last-child td{border-bottom:0}
     if (b) {
       e.preventDefault();
       var p = PRODUCTS[b.dataset.directBuy]; if (!p) return;
-      curProd = p; curMethod = "TOSSPAY"; agreed = false;
+      curProd = p; curMethod = "CARD"; agreed = false;
       renderPay();
       var el = bg(); if (el) el.classList.add("on");
       document.body.style.overflow = "hidden";
