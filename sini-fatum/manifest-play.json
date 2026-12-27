@@ -1,0 +1,20 @@
+{
+  "id": "/sini-fatum/play.html",
+  "name": "시니파툼",
+  "short_name": "시니파툼",
+  "description": "5인 도사와 1:1로 보는 캐릭터 사주 — 한국천문연구원(KARI) 정밀 만세력 · 2027 정미년 흐름 · 실시간 AI 상담",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/sini-fatum/play.html",
+  "scope": "/sini-fatum/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#06040a",
+  "theme_color": "#07050b",
+  "categories": ["entertainment", "lifestyle"],
+  "icons": [
+    { "src": "/sini-fatum/icon-play-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/sini-fatum/icon-play-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/sini-fatum/icon-play-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
