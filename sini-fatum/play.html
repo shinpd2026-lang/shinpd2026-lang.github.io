@@ -855,7 +855,7 @@ p{margin:0;}
           <button type="button" class="chat-send" id="chatSend" aria-label="보내기"><svg aria-hidden="true"><use href="#i-send"/></svg></button>
         </div>
         <div class="charge-box hidden" id="chargeBox">
-          <p>질문 3회를 다 썼어. <b>질문권 10회 · 1,900원</b>으로 더 물어볼까?</p>
+          <p>질문 3회를 다 쓰셨어요. <b>질문권 10회 · 1,900원</b>으로 더 물어볼까요?</p>
           <button type="button" class="btn-charge direct-pay" id="chargeBtn" data-buy="1900">질문 10회 충전 · 1,900원</button>
         </div>
       </section>
@@ -902,7 +902,7 @@ p{margin:0;}
       <p class="sticky-note">잠긴 3장 + <span class="js-char-name">연하도사</span> <b>질문 3회</b> · <b>990원</b></p>
       <button type="button" class="btn-cta direct-pay" id="openSheetBtn">990원으로 전체 풀이 열기</button>
       <div class="play-pay-note play-only" id="playPayNote">
-        <p>앱에서는 결제 대신 <b>웹</b>에서 이어 볼 수 있어 — 잠긴 3장 + 질문 3회 <b>990원</b></p>
+        <p>앱에서는 결제 대신 <b>웹</b>에서 이어 볼 수 있어요 — 잠긴 3장 + 질문 3회 <b>990원</b></p>
         <a class="btn-cta web-pay-link" id="webPayLink" href="play.html?platform=web" target="_blank" rel="noopener">웹에서 결제하고 이어 보기</a>
       </div>
     </div>
@@ -914,7 +914,7 @@ p{margin:0;}
     <div class="sheet-grip"></div>
     <button type="button" class="sheet-x" id="sheetClose" aria-label="닫기"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
     <div class="sheet-kicker">SINI FATUM · 전체 풀이</div>
-    <h3 class="sheet-title" id="sheetTitle">지금 <span id="sheetName">너</span>의 잠긴 세 장을 열까?</h3>
+    <h3 class="sheet-title" id="sheetTitle">지금 <span id="sheetName">고객님</span>의 잠긴 세 장을 열어 볼까요?</h3>
     <div class="sheet-price"><span>전체 풀이 3장 + <span class="js-char-name">연하도사</span> 1:1 질문 3회 · </span><b>990원</b></div>
     <ul class="sheet-list">
       <li><i>01</i><span id="sheetLi1">2027년 터지는 달</span></li>
@@ -925,11 +925,11 @@ p{margin:0;}
     <div class="pay-methods-title direct-pay">결제 수단 · 포트원 테스트 채널</div>
     <div class="pay-methods direct-pay" id="payMethods" role="group" aria-label="결제 수단">
       <button type="button" data-pm="KAKAOPAY" aria-pressed="true">카카오페이<span>테스트 채널</span></button>
-      <button type="button" data-pm="CARD" aria-pressed="false">이지페이(KICC) 카드<span>테스트 채널</span></button>
+      <button type="button" data-pm="CARD" aria-pressed="false">카드결제<span>테스트 채널</span></button>
     </div>
     <div class="sheet-note" id="sheetNote"><svg aria-hidden="true"><use href="#i-info"/></svg>테스트 결제 모드 · 실제 금액이 청구되지 않아요</div>
     <button type="button" class="btn-cta direct-pay" id="unlockBtn">990원 결제하고 열기</button>
-    <button type="button" class="sheet-later" id="sheetLater">다음에 볼게</button>
+    <button type="button" class="sheet-later" id="sheetLater">다음에 볼게요</button>
   </section>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -951,7 +951,7 @@ p{margin:0;}
    - v1.2.1 UI/캐릭터(5인 실사 AI) + v1.3 실제 만세력·실시간 AI·포트원 결제·PWA
    - 만세력: 한국천문연구원(KARI) 음양력·24절기 엔진 (app.html과 동일 엔진·KB 데이터)
    - 실시간 AI: Cloudflare Worker(sini-fatum-ai) → Gemini, 5인 캐릭터 페르소나별 응답
-   - 결제: 포트원 v2 브라우저 SDK · 테스트 채널(카카오페이 · 이지페이 KICC) · 990원
+   - 결제: 포트원 v2 브라우저 SDK · 테스트 채널(카카오페이 · 카드결제 KICC) · 990원
    - 플랫폼 분기: 웹=은밀한 속궁합 노출 · ?platform=play / ?app=1 / standalone PWA=숨김
    ============================================================ */
 (function(){
@@ -2022,9 +2022,9 @@ function applyUnlock(){
     $('#chatInput').disabled = false; $('#chatSend').disabled = false;
     $('#chatInput').placeholder = charName() + '에게 한 줄 질문…';
     if(state.history.length === 0) addMsg('bot', V().chatGreet(state.calc));
-    addMsg('sys', '결제 완료 · 잠긴 3장이 열렸어. 질문은 3번 더 할 수 있어. 아래 ‘더 깊은 풀이’도 볼 수 있어.');
+    addMsg('sys', '결제 완료 · 잠긴 3장이 열렸어요. 질문은 3번 더 할 수 있어요. 아래 ‘더 깊은 풀이’도 볼 수 있어요.');
     $('#upsellSection').classList.remove('hidden');
-    toast('전체 풀이가 열렸어. 아래에서 ' + josa(charName(), '과', '와') + ' 이야기해.');
+    toast('전체 풀이가 열렸어요. 아래에서 ' + josa(charName(), '과', '와') + ' 이야기해 보세요.');
   }, 660);
 
   later(function(){
@@ -2089,7 +2089,7 @@ function updateChatHead(){
 function lockChatInput(){
   $('#chatInput').disabled = true;
   $('#chatSend').disabled = true;
-  $('#chatInput').placeholder = state.unlocked ? '오늘의 질문 3회를 모두 썼어' : (PLATFORM.play ? '무료 질문을 다 썼어 · 웹에서 이어 보기' : '무료 질문을 다 썼어 · 990원으로 열기');
+  $('#chatInput').placeholder = state.unlocked ? '오늘의 질문 3회를 모두 쓰셨어요' : (PLATFORM.play ? '무료 질문을 다 쓰셨어요 · 웹에서 이어 보기' : '무료 질문을 다 쓰셨어요 · 990원으로 열기');
   $$('.chip').forEach(function(ch){ ch.classList.add('used'); ch.disabled = true; });
 }
 function removeEl(el){ if(el && el.parentNode) el.parentNode.removeChild(el); }
@@ -2131,14 +2131,14 @@ function afterAnswer(){
   if(state.remaining !== 0) return;
   if(state.unlocked){
     later(function(){
-      addMsg('sys', PLATFORM.play ? '질문 3/3 완료' : '질문 3/3 완료 · 질문권 10회 · 1,900원으로 더 물어볼 수 있어');
+      addMsg('sys', PLATFORM.play ? '질문 3/3 완료' : '질문 3/3 완료 · 질문권 10회 · 1,900원으로 더 물어볼 수 있어요');
       addMsg('bot', V().chatDone(state.calc));
     }, 480);
     if(!PLATFORM.play) showChargeBox();
   } else {
     addMsg('sys', PLATFORM.play
-      ? '무료 질문 1회를 다 썼어 · 웹에서 이어서 잠긴 3장과 질문 3회를 열 수 있어.'
-      : '무료 질문 1회를 다 썼어 · 990원으로 잠긴 3장과 질문 3회를 열면 계속 물어볼 수 있어.');
+      ? '무료 질문 1회를 다 쓰셨어요 · 웹에서 이어서 잠긴 3장과 질문 3회를 열 수 있어요.'
+      : '무료 질문 1회를 다 쓰셨어요 · 990원으로 잠긴 3장과 질문 3회를 열면 계속 물어볼 수 있어요.');
   }
 }
 
@@ -2264,7 +2264,7 @@ function callAI(userText){
 var PORTONE = {
   storeId: 'store-71e8356f-dec1-45bc-8787-9a8eff2a8484',
   kakaoKey: 'channel-key-49d5cf5b-b278-4ff8-b645-19f3e89f3f14',   /* 포트원 테스트 채널 · 카카오페이(TC0ONETIME) */
-  kiccKey: 'channel-key-e227902b-606b-47ed-9a4f-e28572c257f2'     /* 포트원 테스트 채널 · 이지페이(KICC, T0022470 / kicc_v2) */
+  kiccKey: 'channel-key-e227902b-606b-47ed-9a4f-e28572c257f2'     /* 포트원 테스트 채널 · 카드결제(KICC, T0022470 / kicc_v2) */
 };
 var PRODUCTS = {
   unlock990:    { id: 'unlock990',    price: 990,  orderName: '[테스트] 시니파툼 잠긴 3장 + 질문 3회' },
@@ -2299,7 +2299,7 @@ function setPayMethod(m){
 }
 function runTestPayment(productId, btn, defaultLabel, onSuccess){
   if(!(window.PortOne && typeof window.PortOne.requestPayment === 'function')){
-    toast('결제 모듈을 불러오지 못했어. 잠시 후 다시 시도해 줘.');
+    toast('결제 모듈을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.');
     return;
   }
   var params = portoneParams(productId, state.payMethod);
@@ -2311,8 +2311,8 @@ function runTestPayment(productId, btn, defaultLabel, onSuccess){
     pr.then(function(resp){
       if(resp && resp.code){
         done();
-        if(/CANCEL|취소|중단/i.test(String(resp.code) + ' ' + String(resp.message || ''))) toast('결제를 취소했어.');
-        else toast('결제창이 닫혔어: ' + (resp.message || resp.code));
+        if(/CANCEL|취소|중단/i.test(String(resp.code) + ' ' + String(resp.message || ''))) toast('결제를 취소했어요.');
+        else toast('결제창이 닫혔어요: ' + (resp.message || resp.code));
         return;
       }
       done();
@@ -2321,12 +2321,12 @@ function runTestPayment(productId, btn, defaultLabel, onSuccess){
       done();
       var code = (err && err.code) || '';
       var msg = (err && err.message) || String(err || '');
-      if(/CANCEL|취소|중단/i.test(code + ' ' + msg)) toast('결제를 취소했어.');
-      else toast('결제창을 열지 못했어: ' + msg);
+      if(/CANCEL|취소|중단/i.test(code + ' ' + msg)) toast('결제를 취소했어요.');
+      else toast('결제창을 열지 못했어요: ' + msg);
     });
   } catch(e){
     done();
-    toast('결제창을 열지 못했어: ' + (e && e.message ? e.message : e));
+    toast('결제창을 열지 못했어요: ' + (e && e.message ? e.message : e));
   }
 }
 function startPayment(){
@@ -2335,7 +2335,7 @@ function startPayment(){
   if(btn.classList.contains('loading')) return;
   runTestPayment('unlock990', btn, '990원 결제하고 열기', function(){
     applyUnlock();
-    toast('결제 완료 · 잠긴 3장이 열렸어.');
+    toast('결제 완료 · 잠긴 3장이 열렸어요.');
   });
 }
 function startUpsell(buy, btn){
@@ -2367,8 +2367,8 @@ function completePurchase(productId){
     $('#chatInput').placeholder = charName() + '에게 한 줄 질문…';
     renderChips();
     updateChatHead();
-    addMsg('sys', '질문권 10회가 충전됐어 · 남은 질문 ' + state.remaining + '회');
-    toast('질문권 10회 충전 완료');
+    addMsg('sys', '질문권 10회가 충전됐어요 · 남은 질문 ' + state.remaining + '회');
+    toast('질문권 10회 충전이 완료됐어요');
     return;
   }
   if(productId === 'calendar2900'){
@@ -2376,7 +2376,7 @@ function completePurchase(productId){
     renderCalendar();
     $('#calendarSection').classList.remove('hidden');
     var b1 = $('#buy2900'); if(b1){ b1.textContent = '열림 ✓'; b1.disabled = true; b1.classList.add('done'); }
-    toast('2027 월별 캘린더 집중 풀이가 열렸어');
+    toast('2027 월별 캘린더 집중 풀이가 열렸어요');
     try { $('#calendarSection').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch(e){}
     return;
   }
@@ -2385,7 +2385,7 @@ function completePurchase(productId){
     renderIntimacyPro();
     $('#intimacyProSection').classList.remove('hidden');
     var b2 = $('#buy3900'); if(b2){ b2.textContent = '열림 ✓'; b2.disabled = true; b2.classList.add('done'); }
-    toast('은밀한 속궁합 심화가 열렸어');
+    toast('은밀한 속궁합 심화가 열렸어요');
     try { $('#intimacyProSection').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch(e){}
   }
 }
