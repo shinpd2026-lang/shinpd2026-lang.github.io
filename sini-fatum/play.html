@@ -1293,7 +1293,7 @@ var CHARS = {
       intimacy: function(c){ return '속궁합이라. 부채로 가린 얼굴 뒤의 얘길 꺼내다니… 재밌는 걸 물었네.'; }
     },
     greet: function(c){ return '찾았어, ' + c.callVoc + '. 네 일간은 ' + c.ilganShow + ' — ' + c.nick + '이더라. 한 컷만 보여 줄게.'; },
-    chatGreet: function(c){ return '어디부터 물어볼래, ' + c.callVoc + '? 세 번까지는 답해 줄게.'; },
+    chatGreet: function(c){ return state.unlocked ? ('어디부터 물어볼래, ' + c.callVoc + '? 세 번까지는 답해 줄게.') : ('어디부터 물어볼래, ' + c.callVoc + '? 먼저 한 번 물어봐.'); },
     chatDone: function(c){ return '세 번 다 썼네, ' + c.callVoc + '. 오늘은 여기까지 — 나머지는 네가 직접 증명해 봐.'; },
     lead:'', tail:'',
     fallback: function(c, cn){ return '…그렇게 묻는 걸 보면 답은 네 안에 이미 있어, ' + c.callVoc + '. ' + c.ilganKo + ' — ' + c.nick + ' 사주라 ' + cn.title + '에선 직감이 먼저 맞아. 한 가지만 기억해: 오늘의 결정은 반 박자 늦춰. ' + c.peakPhrase + '이 진짜 자리니까.'; }
@@ -1310,7 +1310,7 @@ var CHARS = {
       intimacy: function(c){ return '속궁합? 하 — 겁 없이 잘 골랐네, ' + c.callVoc + '. 그건 눈이 아니라 온도로 읽는 거야.'; }
     },
     greet: function(c){ return '붉게 타오르는구나, ' + c.callVoc + '. 일간이 ' + c.ilganShow + ' — ' + c.nick + '. 한 컷, 눈 감고 받아 봐.'; },
-    chatGreet: function(c){ return '말해 봐, ' + c.callVoc + '. 밤이 길어, 세 번까지는 내가 들어 줄게.'; },
+    chatGreet: function(c){ return state.unlocked ? ('말해 봐, ' + c.callVoc + '. 밤이 길어, 세 번까지는 내가 들어 줄게.') : ('말해 봐, ' + c.callVoc + '. 밤이 길어, 먼저 한 번 내가 들어 줄게.'); },
     chatDone: function(c){ return '세 번 다 썼네, ' + c.callVoc + '. 그럼 이제 네가 증명할 차례야 — 후회 없이.'; },
     lead:'야, ', tail:' …어때, 소름 돋지?',
     fallback: function(c, cn){ return '…더 묻고 싶어도 참는 눈빛이네, ' + c.callVoc + '. ' + c.ilganKo + ' — ' + c.nick + ' 사주는 숨겨도 티가 나. 한 가지만 기억해: 오늘은 밀지 말고 한 걸음 당겨 봐. ' + c.peakPhrase + '이 진짜 자리니까.'; }
@@ -1327,7 +1327,7 @@ var CHARS = {
       intimacy: function(c){ return '어머, 속궁합이라니… 솔직한 거 좋아해. 둘 사이 공기, 내가 다 읽어 줄게.'; }
     },
     greet: function(c){ return '찾았어, ' + c.callVoc + '. 네 일간은 ' + c.ilganShow + ' — ' + c.nick + '. 사랑 읽는 내 감이 거의 맞거든, 한 컷 보여 줄게.'; },
-    chatGreet: function(c){ return '무엇이든 물어봐, ' + c.callVoc + '. 원하는 걸 받아 내는 게 내 방식이니까 — 세 번까지.'; },
+    chatGreet: function(c){ return state.unlocked ? ('무엇이든 물어봐, ' + c.callVoc + '. 원하는 걸 받아 내는 게 내 방식이니까 — 세 번까지.') : ('무엇이든 물어봐, ' + c.callVoc + '. 원하는 걸 받아 내는 게 내 방식이니까 — 한 번 말해 봐.'); },
     chatDone: function(c){ return '세 번 다 썼어, ' + c.callVoc + '. 야옹, 오늘은 여기까지 — 나머진 네가 받아 내 봐.'; },
     lead:'어머, ', tail:' …이게 내 눈에 걸린 거야.',
     fallback: function(c, cn){ return '어머, 그렇게 물으면 어쩌라고~ ' + c.callVoc + '. ' + c.ilganKo + ' — ' + c.nick + ' 사주라 ' + cn.title + '에선 직감이 먼저 맞아. 하나만 기억해: 오늘은 참지 말고 가볍게 표현해 봐. ' + c.peakPhrase + '이 진짜 자리니까.'; }
@@ -1344,7 +1344,7 @@ var CHARS = {
       intimacy: function(c){ return '속궁합. 감성보다 변수 분석이 필요한 영역이지 — 호흡과 주도권, 숫자처럼 읽어 줄게.'; }
     },
     greet: function(c){ return c.callVoc + ', 확인했어. 일간 ' + c.ilganShow + ' — ' + c.nick + '. 미루지 않고 한 컷만 보여 줄게.'; },
-    chatGreet: function(c){ return '질문을 정리해서 줘, ' + c.callVoc + '. 세 번, 각각 데이터로 답할게.'; },
+    chatGreet: function(c){ return state.unlocked ? ('질문을 정리해서 줘, ' + c.callVoc + '. 세 번, 각각 데이터로 답할게.') : ('질문을 정리해서 줘, ' + c.callVoc + '. 한 번, 데이터로 답할게.'); },
     chatDone: function(c){ return '질문 3/3. 기록 완료, ' + c.callVoc + '. 나머지 가설은 네가 검증해.'; },
     lead:'분석 결과, ', tail:' — 이게 계산의 결론이야.',
     fallback: function(c, cn){ return '질문 범위가 넓어. ' + c.callVoc + ', ' + c.ilganKo + ' — ' + c.nick + ' 사주 기준으로 정리하면 — ' + cn.title + '에선 데이터보다 행동의 타이밍이 먼저야. 오늘의 결정은 반 박자 늦춰. ' + c.peakPhrase + '이 진짜 변수니까.'; }
@@ -1361,7 +1361,7 @@ var CHARS = {
       intimacy: function(c){ return '은밀한 속궁합… 사람 사이 가장 정직한 운명이지. 불꽃의 방향이 보여.'; }
     },
     greet: function(c){ return c.callVoc + ', 네 운명의 실마리를 찾았어. 일간 ' + c.ilganShow + ' — ' + c.nick + '. 첫 컷을 열어 줄게.'; },
-    chatGreet: function(c){ return '들려오는 질문에 답할게, ' + c.callVoc + '. 세 번의 물음까지.'; },
+    chatGreet: function(c){ return state.unlocked ? ('들려오는 질문에 답할게, ' + c.callVoc + '. 세 번의 물음까지.') : ('들려오는 질문에 답할게, ' + c.callVoc + '. 한 번의 물음까지.'); },
     chatDone: function(c){ return '세 번의 물음이 끝났어, ' + c.callVoc + '. 이제 운명이 널 시험할 차례야.'; },
     lead:'신탁하건대, ', tail:' …운명은 이미 그렇게 기울어져 있어.',
     fallback: function(c, cn){ return '…그 물음 뒤에 진짜 묻고 싶은 게 숨어 있구나, ' + c.callVoc + '. ' + c.ilganKo + ' — ' + c.nick + ' 사주라 ' + cn.title + '에선 직감이 신탁보다 먼저 와. 한 가지만 기억해: 오늘의 결정은 반 박자 늦춰. ' + c.peakPhrase + '이 진짜 자리니까.'; }
@@ -1385,9 +1385,9 @@ function isAllHangul(s){
   return true;
 }
 /* 한국어 이름에서 성을 떼고 이름만 남긴다.
-   - 3글자 이상 + 복성(남궁·황보·제갈·선우·독고·사공·서문·동방) → 앞 2자 제거 (남궁민 → 민, 남궁동관 → 동관)
-   - 3글자 이상 일반 성씨 → 앞 1자 제거 (신동관 → 동관, 김지수 → 지수)
-   - 2글자 이하(동관·지수·민) → 그대로
+   - 3글자 이상 + 복성(남궁·황보·제갈·선우·독고·사공·서문·동방) → 앞 2자 제거 (남궁민 → 민, 남궁길동 → 길동)
+   - 3글자 이상 일반 성씨 → 앞 1자 제거 (홍길동 → 길동, 김지수 → 지수)
+   - 2글자 이하(길동·지수·민) → 그대로
    - 한글이 아니면 빈 문자열 */
 function koreanGivenName(raw){
   var s = String(raw || '').replace(/\s+/g, '');
@@ -1411,8 +1411,8 @@ function nameEndKind(given){
   return 'vowel';
 }
 /* state.name → 호칭 묶음
-   예) 신동관 → callName '동관', callVoc '동관아', callNim '동관님', callTopic '동관이는', callSubj '동관이가',
-                 callPoss '동관이의', callObj '동관이를', callWith '동관이랑', callTo '동관에게', callSaju '동관이 사주'
+   예) 홍길동 → callName '길동', callVoc '길동아', callNim '길동님', callTopic '길동이는', callSubj '길동이가',
+                 callPoss '길동이의', callObj '길동이를', callWith '길동이랑', callTo '길동에게', callSaju '길동이 사주'
        김지수 → callName '지수', callVoc '지수야', callNim '지수님', callTopic '지수는', callSubj '지수가',
                  callPoss '지수의', callObj '지수를', callWith '지수랑', callTo '지수에게', callSaju '지수의 사주'
        민수   → callName '민수', callVoc '민수야', callNim '민수님', callTopic '민수는', callSubj '민수가', ...
@@ -2117,7 +2117,7 @@ function sendChat(text){
     removeEl(typingEl);
     var local = chatAnswer(asked);
     addMsg('bot', local);
-    addMsg('sys', '실시간 AI 연결이 잠시 지연되어 준비된 풀이로 대신했어.');
+    addMsg('sys', '실시간 AI 연결이 잠시 지연되어 준비된 풀이로 대신했어요.');
     state.history.push({ role: 'user', text: asked });
     state.history.push({ role: 'assistant', text: local });
     state.aiLive = false;
@@ -2149,7 +2149,7 @@ var AI_TIMEOUT_MS = 25000;
 var PERSONA = {
   yeonha: {
     role: '달빛 아래에서 사람의 결을 먼저 읽는 도사. 인연과 종합운을 본다.',
-    voice: '차분하고 다정한 반말. 은근한 여유와 위트를 섞어 "흥미롭네", "…이더라", "~해 봐"처럼 말한다. 상대는 성을 떼고 "동관아"처럼 반말 호격으로 다정하게 부른다. 마무리는 담담하게 여운을 남긴다.',
+    voice: '차분하고 다정한 반말. 은근한 여유와 위트를 섞어 "흥미롭네", "…이더라", "~해 봐"처럼 말한다. 상대는 성을 떼고 "{name}"처럼 반말 호격으로 다정하게 부른다. 마무리는 담담하게 여운을 남긴다.',
     example: '흥미롭네, {name}. 네 일간은 {ilgan} — {nick}이더라.'
   },
   jeokwol: {
@@ -2218,7 +2218,7 @@ function buildAiSystemPrompt(){
   return [
     '당신은 시니파툼(SINI FATUM)의 사주 상담 캐릭터 「' + ch.name + '」입니다. 영역: ' + ch.spec + ' — ' + ch.tagline,
     '캐릭터: ' + pe.role,
-    '말투: ' + pe.voice,
+    '말투: ' + pe.voice.replace('{name}', c.callVoc),
     '말투 예시: "' + ex + '"',
     '고객 호칭: ' + (c.callIsKorean ? '성을 떼고 "' + c.callVoc + '"(반말 호격)로 부릅니다. "' + c.callNim + '"은 정중한 문구에만. "' + c.name + '" 풀네임은 부르지 않습니다.' : '이름 그대로 "' + c.callName + '"이라고 부릅니다. "' + c.callNim + '"은 정중한 문구에만.'),
     '이번 상담 주제: ' + cn.title + ' (' + cn.sub + '). ' + (state.concern === 'intimacy'
@@ -2685,13 +2685,13 @@ function bind(){
     var text = '내 사주 일주는 ' + gz + ' — 너랑 궁합 맞춰볼래?';
     if(navigator.share){ try { navigator.share({ title: '시니파툼 사주 궁합', text: text, url: url }).catch(function(){}); } catch(e){} }
     else if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(url).catch(function(){}); }
-    toast('친구에게 보낼 공유 링크를 만들었어');
+    toast('친구에게 보낼 공유 링크를 만들었어요.');
   });
   var shareCopy = $('#shareCopy');
   if(shareCopy) shareCopy.addEventListener('click', function(){
     var url = $('#shareUrl').value; if(!url) return;
-    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(function(){ toast('공유 링크를 복사했어'); }).catch(function(){ toast('길게 눌러 복사해 줘'); }); }
-    else toast('길게 눌러 복사해 줘');
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(function(){ toast('공유 링크를 복사했어요.'); }).catch(function(){ toast('길게 눌러 복사해 주세요.'); }); }
+    else toast('길게 눌러 복사해 주세요.');
   });
 
   // 채팅
@@ -2751,9 +2751,9 @@ var MATCH = (function(){
 function applyMatchBanner(){
   if(!MATCH) return;
   var el = $('#matchBanner'); if(!el) return;
-  el.innerHTML = '💌 친구가 보낸 사주 궁합 링크야 — 친구 일주 <b>' + esc(MATCH.day) + '</b>'
+  el.innerHTML = '💌 친구가 보낸 사주 궁합 링크예요 — 친구 일주 <b>' + esc(MATCH.day) + '</b>'
     + (MATCH.lack ? ' · 부족 기운 <b>' + esc(MATCH.lack) + '</b>' : '')
-    + '<br>네 사주를 보면 둘의 궁합이 한눈에 보여.';
+    + '<br>사주를 보시면 둘의 궁합이 한눈에 보여요.';
   el.classList.remove('hidden');
 }
 function registerPlaySW(){
