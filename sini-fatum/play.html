@@ -515,7 +515,7 @@ p{margin:0;}
 .chat-badge.free{ border-color:rgba(232,200,119,.42); }
 .chat-badge.zero{ border-color:rgba(225,74,88,.55); color:#ff9a9a; background:rgba(225,74,88,.1); }
 
-/* ---------- v1.3.1: 4단계 퍼널 — 업셀 · 질문권 · 캘린더 · 속궁합 심화 · 공유 ---------- */
+/* ---------- v1.3.1: 4단계 퍼널 — 업셀 · 질문 추가 · 캘린더 · 속궁합 심화 · 공유 ---------- */
 .play-only{ display:none !important; }
 .play-mode .play-only{ display:block !important; }
 .play-mode .direct-pay{ display:none !important; }
@@ -855,8 +855,8 @@ p{margin:0;}
           <button type="button" class="chat-send" id="chatSend" aria-label="보내기"><svg aria-hidden="true"><use href="#i-send"/></svg></button>
         </div>
         <div class="charge-box hidden" id="chargeBox">
-          <p>질문 3회를 다 쓰셨어요. <b>질문권 10회 · 1,900원</b>으로 더 물어볼까요?</p>
-          <button type="button" class="btn-charge direct-pay" id="chargeBtn" data-buy="1900">질문 10회 충전 · 1,900원</button>
+          <p>질문 3회를 다 쓰셨어요. <b>AI 질문 10개 추가 · 1,900원(1회성 단건 결제)</b>으로 더 물어볼까요?</p>
+          <button type="button" class="btn-charge direct-pay" id="chargeBtn" data-buy="1900">질문 10개 추가 · 1,900원</button>
         </div>
       </section>
 
@@ -2131,7 +2131,7 @@ function afterAnswer(){
   if(state.remaining !== 0) return;
   if(state.unlocked){
     later(function(){
-      addMsg('sys', PLATFORM.play ? '질문 3/3 완료' : '질문 3/3 완료 · 질문권 10회 · 1,900원으로 더 물어볼 수 있어요');
+      addMsg('sys', PLATFORM.play ? '질문 3/3 완료' : '질문 3/3 완료 · AI 질문 10개 추가 · 1,900원(1회성 단건 결제)으로 더 물어볼 수 있어요');
       addMsg('bot', V().chatDone(state.calc));
     }, 480);
     if(!PLATFORM.play) showChargeBox();
@@ -2268,7 +2268,7 @@ var PORTONE = {
 };
 var PRODUCTS = {
   unlock990:    { id: 'unlock990',    price: 990,  orderName: '[테스트] 시니파툼 잠긴 3장 + 질문 3회' },
-  ticket1900:   { id: 'ticket1900',   price: 1900, orderName: '[테스트] 시니파툼 1:1 질문권 10회' },
+  ticket1900:   { id: 'ticket1900',   price: 1900, orderName: '[시니파툼] 1:1 질문 10개 추가(1,900원)' },
   calendar2900: { id: 'calendar2900', price: 2900, orderName: '[테스트] 시니파툼 2027 월별 캘린더 집중 풀이' },
   intimacy3900: { id: 'intimacy3900', price: 3900, orderName: '[테스트] 시니파툼 은밀한 속궁합 심화' }
 };
@@ -2349,13 +2349,13 @@ function startUpsell(buy, btn){
 function resetBuyButtons(){
   var b1 = $('#buy2900'); if(b1){ b1.disabled = false; b1.classList.remove('done', 'loading'); b1.textContent = '2,900원으로 열기'; }
   var b2 = $('#buy3900'); if(b2){ b2.disabled = false; b2.classList.remove('done', 'loading'); b2.textContent = '3,900원으로 열기'; }
-  var b3 = $('#chargeBtn'); if(b3){ b3.disabled = false; b3.classList.remove('done', 'loading'); b3.textContent = '질문 10회 충전 · 1,900원'; }
+  var b3 = $('#chargeBtn'); if(b3){ b3.disabled = false; b3.classList.remove('done', 'loading'); b3.textContent = '질문 10개 추가 · 1,900원'; }
 }
 function showChargeBox(){
   var box = $('#chargeBox'); if(!box) return;
   box.classList.remove('hidden');
   var b = $('#chargeBtn');
-  if(b && !b.classList.contains('done')){ b.disabled = false; b.classList.remove('loading'); b.textContent = '질문 10회 충전 · 1,900원'; }
+  if(b && !b.classList.contains('done')){ b.disabled = false; b.classList.remove('loading'); b.textContent = '질문 10개 추가 · 1,900원'; }
 }
 function completePurchase(productId){
   if(productId === 'unlock990'){ applyUnlock(); return; }
@@ -2367,8 +2367,8 @@ function completePurchase(productId){
     $('#chatInput').placeholder = charName() + '에게 한 줄 질문…';
     renderChips();
     updateChatHead();
-    addMsg('sys', '질문권 10회가 충전됐어요 · 남은 질문 ' + state.remaining + '회');
-    toast('질문권 10회 충전이 완료됐어요');
+    addMsg('sys', '질문 10개가 열렸어요 · 남은 질문 ' + state.remaining + '개');
+    toast('질문 10개 추가가 완료됐어요');
     return;
   }
   if(productId === 'calendar2900'){
