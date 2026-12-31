@@ -582,6 +582,139 @@ p{margin:0;}
 .play-pay-note b{ color:var(--gold-hi); }
 .web-pay-link{ text-decoration:none; margin-top:8px; }
 
+/* ---------- v1.4: 오늘·내일 하루 운수 + 애정·스킨십 무드 ---------- */
+.daily-quick{display:flex; align-items:center; gap:10px; width:100%; margin:0 0 10px; padding:9px 10px 9px 10px; border-radius:16px;
+  border:1px solid rgba(var(--accent-rgb),.5); background:linear-gradient(120deg, rgba(24,15,27,.86), rgba(60,18,30,.72));
+  color:#f6e9d4; text-align:left; cursor:pointer; box-shadow:0 8px 22px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,235,190,.12);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); transition:transform .12s ease, border-color .2s;}
+.daily-quick.hidden{display:none !important;}
+.daily-quick:active{transform:scale(.985);}
+.dq-ico{width:34px; height:34px; flex:none; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  border:1px solid rgba(var(--accent-rgb),.45); background:rgba(var(--accent-rgb),.12); color:var(--gold-hi); font-size:16px;}
+.dq-text{display:flex; flex-direction:column; gap:2px; min-width:0; flex:1;}
+.dq-text b{font-family:var(--serif); font-size:13.5px; font-weight:800; color:#fbf0dd; letter-spacing:-.01em; line-height:1.35; word-break:keep-all;}
+.dq-text span{font-size:10.5px; color:var(--muted); letter-spacing:.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.dq-chev{width:15px; height:15px; color:var(--gold); flex:none; transform:rotate(180deg);}
+
+.daily-open{position:relative; display:block; width:100%; text-align:left; margin:0 0 14px; padding:14px 34px 14px 15px; border-radius:20px; cursor:pointer; overflow:hidden;
+  border:1px solid rgba(var(--accent-rgb),.5); color:#f8ecda;
+  background:radial-gradient(110% 120% at 100% 0%, rgba(var(--accent-rgb),.18), transparent 55%), linear-gradient(150deg, rgba(28,17,32,.96), rgba(12,8,16,.97));
+  box-shadow:0 14px 36px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,235,190,.1); transition:transform .12s ease, border-color .2s;}
+.daily-open:active{transform:scale(.99);}
+.dor-top{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;}
+.dor-badge{display:inline-flex; align-items:center; gap:5px; font-size:10px; font-weight:800; letter-spacing:.1em; color:#2a1409;
+  background:linear-gradient(135deg,#f3dc9e,#d4a94c); padding:3px 9px 3px 7px; border-radius:999px; white-space:nowrap; flex:none;}
+.dor-badge svg{width:10px; height:10px;}
+.dor-gz{font-size:10.5px; color:var(--gold-hi); letter-spacing:.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0;}
+.dor-title{display:block; font-family:var(--serif); font-size:20px; font-weight:800; letter-spacing:-.01em; color:#fdf3e1; margin-bottom:4px;}
+.dor-sub{display:block; font-size:12.5px; line-height:1.55; color:#d9c9b9; word-break:keep-all;}
+.dor-chev{position:absolute; right:12px; top:50%; width:17px; height:17px; color:var(--gold); transform:translateY(-50%) rotate(180deg); opacity:.9;}
+
+.daily-backdrop{z-index:42;}
+#dailySheet{z-index:52;}
+.daily-sheet .sheet-title{font-size:22px; margin-bottom:10px;}
+.daily-tabs{display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:5px; border-radius:14px; background:rgba(16,10,20,.72); border:1px solid var(--line); margin-bottom:12px;}
+.daily-tab{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-height:48px; padding:6px 4px; border-radius:10px; border:0; background:transparent; color:var(--muted); cursor:pointer; transition:all .22s;}
+.daily-tab b{font-family:var(--serif); font-size:15px; font-weight:800; letter-spacing:.04em;}
+.daily-tab span{font-size:9.5px; letter-spacing:.01em; white-space:nowrap;}
+.daily-tab.active{background:linear-gradient(135deg,var(--cta-a),var(--cta-b)); color:#fff1df; box-shadow:0 4px 14px rgba(var(--cta-glow),.45), inset 0 1px 0 rgba(255,235,190,.3);}
+.daily-tab.active span{color:#ffe9cf; opacity:.95;}
+.daily-hero{display:flex; align-items:center; gap:12px; margin-bottom:8px;}
+.dh-score{flex:none; width:78px; height:78px; border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  border:1.5px solid rgba(var(--accent-rgb),.6); background:radial-gradient(circle at 50% 30%, rgba(var(--accent-rgb),.22), rgba(14,9,18,.9) 70%);
+  box-shadow:0 8px 22px rgba(0,0,0,.45), inset 0 0 18px rgba(var(--accent-rgb),.12);}
+.dh-score b{font-family:var(--serif); font-size:28px; font-weight:800; line-height:1; color:var(--gold-hi);}
+.dh-score span{font-size:9px; color:var(--muted); letter-spacing:.02em;}
+.dh-main{min-width:0; flex:1;}
+.dh-date{font-size:11.5px; color:#e9d9c3; letter-spacing:.01em; margin-bottom:5px;}
+.dh-chips{display:flex; flex-wrap:wrap; gap:5px; margin-bottom:5px;}
+.dh-chip{font-size:10px; padding:3px 8px; border-radius:999px; border:1px solid rgba(var(--accent-rgb),.28); background:rgba(var(--accent-rgb),.07); color:#ecdcc0; white-space:nowrap;}
+.dh-chip b{color:var(--gold-hi); font-weight:700;}
+.dh-band{font-size:11px; font-weight:700; color:var(--gold); letter-spacing:.02em;}
+.dh-gauge{height:5px; border-radius:4px; background:rgba(255,255,255,.08); overflow:hidden; margin-bottom:10px;}
+.dh-gauge i{display:block; height:100%; border-radius:4px; width:0; background:linear-gradient(90deg,var(--cta-b),var(--gold)); box-shadow:0 0 10px rgba(var(--accent-rgb),.55); transition:width .45s cubic-bezier(.3,.8,.3,1);}
+.daily-summary{font-family:var(--serif); font-size:15.5px; font-weight:700; line-height:1.6; color:#fbf0dd; margin:0 0 12px; word-break:keep-all;}
+.daily-voice{display:flex; align-items:flex-end; gap:9px; margin-bottom:13px;}
+.daily-av{width:40px; height:40px;}
+.daily-bubble{font-size:13.5px; padding:10px 13px 11px;}
+.daily-cards{display:flex; flex-direction:column; gap:8px; margin-bottom:12px;}
+.dcard{border-radius:16px; border:1px solid rgba(var(--accent-rgb),.2); background:linear-gradient(180deg, rgba(26,16,30,.9), rgba(12,8,16,.94)); padding:11px 13px 12px;}
+.dcard-top{display:flex; align-items:center; gap:8px; margin-bottom:5px;}
+.dcard-ico{font-family:var(--serif); font-size:10.5px; font-weight:700; color:var(--gold); letter-spacing:.08em; border:1px solid rgba(var(--accent-rgb),.3); border-radius:999px; padding:1px 7px;}
+.dcard-top h4{font-family:var(--serif); font-size:15.5px; font-weight:800; margin:0; color:#f8ecd9; letter-spacing:.01em;}
+.dcard p{font-size:13px; line-height:1.68; color:#dccdbf; margin:0; word-break:keep-all;}
+.daily-tip{border-radius:16px; border:1px dashed rgba(var(--accent-rgb),.4); background:rgba(var(--accent-rgb),.06); padding:11px 13px 12px; margin-bottom:14px;}
+.dt-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:8px;}
+.dt-head b{font-family:var(--serif); font-size:14.5px; color:var(--gold-hi); white-space:nowrap;}
+.dt-head span{font-size:10px; color:var(--muted); text-align:right;}
+.dt-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:8px;}
+.dt-item{display:flex; flex-direction:column; align-items:center; gap:2px; padding:7px 4px; border-radius:11px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.06); text-align:center;}
+.dt-item span{font-size:9.5px; color:var(--muted2); letter-spacing:.1em;}
+.dt-item b{font-size:11px; font-weight:700; color:#f2e4cf; line-height:1.35; word-break:keep-all;}
+.dt-line{font-size:12.5px; line-height:1.62; color:#d8c8b9; margin:0; word-break:keep-all;}
+
+.mood-box{margin:2px 0 14px; padding:13px 13px 12px; border-radius:18px; border:1px solid rgba(225,74,88,.42);
+  background:radial-gradient(120% 90% at 100% 0%, rgba(179,41,60,.22), transparent 60%), linear-gradient(160deg, rgba(38,18,28,.94), rgba(12,8,16,.96));
+  box-shadow:0 14px 34px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,220,210,.08);}
+.mood-kicker{display:flex; align-items:center; gap:7px; font-size:10.5px; font-weight:800; letter-spacing:.14em; color:#ffb3ae; margin-bottom:5px;}
+.mood-title{font-family:var(--serif); font-size:19px; font-weight:800; margin:0 0 4px; color:#fdf3e2; letter-spacing:-.01em;}
+.mood-sub{font-size:11.5px; line-height:1.55; color:#cdb9b4; margin:0 0 11px; word-break:keep-all;}
+.mood-vs{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:9px;}
+.mood-night{border-radius:14px; border:1px solid rgba(255,255,255,.09); background:rgba(255,255,255,.04); padding:9px 9px 9px; display:flex; flex-direction:column; gap:3px; min-width:0;}
+.mood-night.best{border-color:rgba(232,200,119,.62); background:linear-gradient(180deg, rgba(232,200,119,.14), rgba(255,255,255,.02));}
+.mn-when{font-family:var(--serif); font-size:13.5px; font-weight:800; color:#fbf0dd; line-height:1.3;}
+.mn-gz{font-size:10px; color:var(--gold-hi); letter-spacing:.02em;}
+.mn-score-row{display:flex; align-items:baseline; gap:4px; margin-top:2px;}
+.mn-score{font-family:var(--serif); font-size:23px; font-weight:800; color:var(--gold-hi); line-height:1;}
+.mn-label{font-size:9.5px; color:var(--muted);}
+.mn-notes{display:flex; flex-wrap:wrap; gap:4px; margin-top:3px;}
+.note{font-style:normal; font-size:9.5px; font-weight:700; padding:2px 6px; border-radius:999px; border:1px solid currentColor; white-space:nowrap;}
+.note.pos{color:var(--gold-hi); background:rgba(var(--accent-rgb),.1);}
+.note.neg{color:#ff9a9a; background:rgba(225,74,88,.1);}
+.note.neu{color:var(--muted);}
+.mood-pick{font-size:12.8px; font-weight:700; line-height:1.62; color:#f4e5cf; margin:0 0 9px; word-break:keep-all;}
+.mood-pick b{color:var(--gold-hi);}
+.mood-tips{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px;}
+.mood-tips li{position:relative; padding:8px 10px 8px 26px; border-radius:11px; background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.06);
+  font-size:12px; line-height:1.58; color:#dccbc0; word-break:keep-all;}
+.mood-tips li b{color:var(--gold-hi); font-weight:700; margin-right:4px;}
+.mood-tips li::before{content:"✦"; position:absolute; left:10px; top:8px; color:var(--gold); font-size:10px;}
+.couple-box{margin-top:10px; padding-top:10px; border-top:1px dashed rgba(232,200,119,.22);}
+.couple-toggle{width:100%; min-height:44px; padding:8px 12px; border-radius:12px; border:1px solid rgba(var(--accent-rgb),.36); background:rgba(var(--accent-rgb),.07);
+  color:#f4e5cf; font-size:12.5px; font-weight:700; cursor:pointer; line-height:1.45; word-break:keep-all;}
+.couple-toggle::after{content:" ＋"; color:var(--gold); font-weight:800;}
+.couple-toggle[aria-expanded="true"]::after{content:" －";}
+.couple-form{margin-top:9px;}
+.couple-form.hidden, .couple-out.hidden{display:none !important;}
+.pcal-toggle{display:flex; gap:6px; padding:4px; border-radius:12px; background:rgba(16,10,20,.72); border:1px solid var(--line); margin-bottom:9px;}
+.pcal-btn{flex:1; height:36px; border-radius:8px; border:0; background:transparent; color:var(--muted); font-weight:700; font-size:13.5px; cursor:pointer; transition:all .2s;}
+.pcal-btn.active{background:linear-gradient(135deg,var(--cta-a),var(--cta-b)); color:#fff1df;}
+.couple-date-row{display:flex; gap:8px; margin-bottom:8px;}
+.couple-date-row .date-field{flex:1; min-width:0;}
+.couple-date-row .date-field.yr{flex:1.5;}
+.couple-date-row .date-field input{font-size:21px;}
+.couple-hint{font-size:10.5px; color:var(--muted2); line-height:1.5; margin:0 0 6px; word-break:keep-all;}
+.couple-err{font-size:11.5px; color:#ff9f92; margin:0; line-height:1.5;}
+.couple-err:not(:empty){margin-bottom:6px;}
+.btn-couple{width:100%; height:44px; border-radius:12px; border:0; cursor:pointer; font-weight:800; font-size:13.5px; color:#fff2e3;
+  background:linear-gradient(135deg,var(--cta-a),var(--cta-b) 55%,var(--cta-c)); box-shadow:0 6px 18px rgba(var(--cta-glow),.4), inset 0 1px 0 rgba(255,235,190,.28);}
+.couple-out{margin-top:10px;}
+.couple-hap{font-size:12.8px; font-weight:700; line-height:1.58; color:#f8ead6; margin:0 0 8px; word-break:keep-all;}
+.couple-hap b{color:var(--gold-hi);}
+.cp-row{display:flex; flex-direction:column; gap:2px; margin-top:5px; padding-top:5px; border-top:1px solid rgba(255,255,255,.07);}
+.cp-who{font-size:10px; color:var(--muted); letter-spacing:.06em;}
+.cp-row .mn-notes{margin-top:1px;}
+.mood-intimacy{display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; margin-top:10px; padding:10px 12px; border-radius:13px; cursor:pointer; text-align:left;
+  border:1px solid rgba(225,74,88,.6); background:linear-gradient(115deg, rgba(126,20,40,.62) 0%, rgba(30,14,24,.94) 66%); color:#ffe9df;
+  box-shadow:0 8px 22px rgba(150,25,45,.28), inset 0 1px 0 rgba(255,220,200,.14);}
+.mood-intimacy .mi-text{display:flex; flex-direction:column; gap:2px; min-width:0;}
+.mood-intimacy b{font-family:var(--serif); font-size:13.5px; font-weight:800; letter-spacing:.01em;}
+.mood-intimacy .mi-text span{font-size:10.5px; color:#e7c4bd; line-height:1.4;}
+.mood-intimacy svg{width:15px; height:15px; color:#ffb3a8; flex:none; transform:rotate(180deg);}
+.daily-cta{margin-top:2px;}
+.daily-cta .btn-cta{height:54px; font-size:16.5px;}
+.daily-note{font-size:10.5px; line-height:1.6; color:rgba(244,234,216,.4); text-align:center; margin:10px 0 0; word-break:keep-all;}
+
 @media (prefers-reduced-motion: reduce){
   *{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important;}
 }
@@ -649,11 +782,16 @@ p{margin:0;}
       </div>
       <p class="entry-hook" id="entryHook"><b>“</b>굳이 다 말 안 해도, 네 결이 이미 보이는데…<b>”</b></p>
       <div class="char-row" id="charRow" role="tablist" aria-label="도사 선택"></div>
+      <button type="button" class="daily-quick hidden" id="dailyQuick" aria-label="오늘 하루 운수 바로 보기">
+        <span class="dq-ico" aria-hidden="true">☾</span>
+        <span class="dq-text"><b id="dailyQuickTitle">오늘의 운수 바로 볼까요?</b><span id="dailyQuickSub"></span></span>
+        <svg class="dq-chev" aria-hidden="true"><use href="#i-chev"/></svg>
+      </button>
       <button type="button" class="btn-cta" id="enterBtn">
         <span id="enterBtnText">지금 연하도사 신당 입장</span>
         <svg class="cta-chev" aria-hidden="true"><use href="#i-chev"/></svg>
       </button>
-      <p class="entry-fine" id="entryFine">v1.3 · 실시간 상담 · KARI 정밀 만세력</p>
+      <p class="entry-fine" id="entryFine">v1.4 · 실시간 상담 · KARI 정밀 만세력</p>
     </div>
   </section>
 
@@ -825,6 +963,13 @@ p{margin:0;}
         <div class="core-sign">— <span class="js-char-name">연하도사</span></div>
       </section>
 
+      <button type="button" class="daily-open" id="dailyOpenBtn" aria-label="오늘·내일 하루 운수 무료로 보기">
+        <span class="dor-top"><span class="dor-badge"><svg aria-hidden="true"><use href="#i-spark"/></svg>무료 · 오늘·내일</span><span class="dor-gz" id="dailyOpenGz"></span></span>
+        <b class="dor-title">오늘·내일 하루 운수</b>
+        <span class="dor-sub">네 사주와 오늘·내일 일진을 맞춰 본 하루 흐름 — 누르면 바로 열려</span>
+        <svg class="dor-chev" aria-hidden="true"><use href="#i-chev"/></svg>
+      </button>
+
       <div class="share-row" id="shareRow">
         <button type="button" class="share-btn" id="shareBtn">💌 내 사주 공유하고 친구 궁합 보기</button>
         <div class="share-out hidden" id="shareOut">
@@ -896,7 +1041,7 @@ p{margin:0;}
         <div class="int-cards" id="intCards"></div>
       </section>
 
-      <p class="foot">이 풀이는 재미와 참고용 이야기야 · 의학·법률·투자 판단의 근거는 아니야<br>v1.3 · 시니파툼 신당 (SINI FATUM)</p>
+      <p class="foot">이 풀이는 재미와 참고용 이야기야 · 의학·법률·투자 판단의 근거는 아니야<br>v1.4 · 시니파툼 신당 (SINI FATUM)</p>
     </div>
     <div class="sticky-cta" id="stickyCta">
       <p class="sticky-note">잠긴 3장 + <span class="js-char-name">연하도사</span> <b>질문 3회</b> · <b>990원</b></p>
@@ -930,6 +1075,85 @@ p{margin:0;}
     <div class="sheet-note" id="sheetNote"><svg aria-hidden="true"><use href="#i-info"/></svg>테스트 결제 모드 · 실제 금액이 청구되지 않아요</div>
     <button type="button" class="btn-cta direct-pay" id="unlockBtn">990원 결제하고 열기</button>
     <button type="button" class="sheet-later" id="sheetLater">다음에 볼게요</button>
+  </section>
+
+  <!-- DAILY FORTUNE SHEET (v1.4) -->
+  <div class="sheet-backdrop daily-backdrop" id="dailyBackdrop"></div>
+  <section class="sheet daily-sheet" id="dailySheet" role="dialog" aria-modal="true" aria-labelledby="dailyTitle">
+    <div class="sheet-grip"></div>
+    <button type="button" class="sheet-x" id="dailyClose" aria-label="닫기"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div class="sheet-kicker">SINI FATUM · 하루 운수 · 무료</div>
+    <h3 class="sheet-title" id="dailyTitle"><span id="dailyTitleName">고객님</span>의 <span id="dailyTitleDay">오늘</span> 하루 운수</h3>
+    <div class="daily-tabs" role="tablist" aria-label="오늘 · 내일 하루 운수">
+      <button type="button" class="daily-tab active" id="dailyTabToday" data-daily="today" role="tab" aria-selected="true"><b>오늘</b><span id="dailyTabTodaySub"></span></button>
+      <button type="button" class="daily-tab" id="dailyTabTomorrow" data-daily="tomorrow" role="tab" aria-selected="false"><b>내일</b><span id="dailyTabTomorrowSub"></span></button>
+    </div>
+    <div id="dailyBody">
+      <div class="daily-hero">
+        <div class="dh-score"><b id="dailyScore">0</b><span id="dailyScoreLabel">오늘 지수</span></div>
+        <div class="dh-main">
+          <div class="dh-date" id="dailyDate"></div>
+          <div class="dh-chips" id="dailyChips"></div>
+          <div class="dh-band" id="dailyBand"></div>
+        </div>
+      </div>
+      <div class="dh-gauge"><i id="dailyGauge"></i></div>
+      <p class="daily-summary" id="dailySummary"></p>
+      <div class="daily-voice">
+        <div class="avatar daily-av" id="dailyAvatar" role="img" aria-label="연하도사"></div>
+        <div class="hero-bubble daily-bubble"><span class="who" id="dailyWho">연하도사</span><span id="dailyVoiceText"></span></div>
+      </div>
+      <div class="daily-cards">
+        <article class="dcard"><div class="dcard-top"><span class="dcard-ico">01</span><h4>일·재물</h4></div><p id="dailyCardWork"></p></article>
+        <article class="dcard"><div class="dcard-top"><span class="dcard-ico">02</span><h4>사람·감정</h4></div><p id="dailyCardPeople"></p></article>
+        <article class="dcard"><div class="dcard-top"><span class="dcard-ico">03</span><h4>컨디션</h4></div><p id="dailyCardCond"></p></article>
+      </div>
+      <div class="daily-tip">
+        <div class="dt-head"><b>개운 팁</b><span id="dailyTipLack"></span></div>
+        <div class="dt-grid">
+          <div class="dt-item"><span>색</span><b id="dailyTipColor"></b></div>
+          <div class="dt-item"><span>음식</span><b id="dailyTipFood"></b></div>
+          <div class="dt-item"><span>행동</span><b id="dailyTipAction"></b></div>
+        </div>
+        <p class="dt-line" id="dailyTipLine"></p>
+      </div>
+    </div>
+
+    <section class="mood-box web-only" id="moodBox" aria-label="오늘 밤 vs 내일 새벽 애정·스킨십 무드">
+      <div class="mood-head">
+        <div class="mood-kicker"><span>애정·스킨십 무드</span><em class="c19">웹 전용</em></div>
+        <h4 class="mood-title">오늘 밤 vs 내일 새벽</h4>
+        <p class="mood-sub" id="moodSub">자정 전과 자정 후 — 어느 쪽이 더 잘 맞는 밤인지 볼까?</p>
+      </div>
+      <div class="mood-solo" id="moodSolo"></div>
+      <div class="couple-box">
+        <button type="button" class="couple-toggle" id="coupleToggle" aria-expanded="false">둘이 보기 — 상대 생일 넣고 함께 맞춰 보기</button>
+        <div class="couple-form hidden" id="coupleForm">
+          <div class="pcal-toggle" role="group" aria-label="상대 생일 달력 구분">
+            <button type="button" class="pcal-btn active" data-pcal="solar">양력</button>
+            <button type="button" class="pcal-btn" data-pcal="lunar">음력</button>
+          </div>
+          <div class="couple-date-row">
+            <label class="date-field yr"><input id="pYear" inputmode="numeric" maxlength="4" placeholder="1986" autocomplete="off" aria-label="상대 태어난 해"><span>년</span></label>
+            <label class="date-field mo"><input id="pMonth" inputmode="numeric" maxlength="2" placeholder="10" autocomplete="off" aria-label="상대 태어난 달"><span>월</span></label>
+            <label class="date-field dy"><input id="pDay" inputmode="numeric" maxlength="2" placeholder="20" autocomplete="off" aria-label="상대 태어난 날"><span>일</span></label>
+          </div>
+          <p class="couple-hint">상대 시간은 몰라도 괜찮아 — 삼주로 맞춰 볼게. 입력한 생일은 저장하지 않아.</p>
+          <p class="couple-err" id="coupleErr" role="alert"></p>
+          <button type="button" class="btn-couple" id="coupleGo">둘의 밤 무드 보기</button>
+        </div>
+        <div class="couple-out hidden" id="coupleOut"></div>
+      </div>
+      <button type="button" class="mood-intimacy" id="moodIntimacyBtn">
+        <span class="mi-text"><b>은밀한 속궁합 심화 · 3,900원</b><span id="moodIntimacySub">한 단계 더 깊은 끌림·주도권·호흡 풀이</span></span>
+        <svg aria-hidden="true"><use href="#i-chev"/></svg>
+      </button>
+    </section>
+
+    <div class="daily-cta direct-pay">
+      <button type="button" class="btn-cta direct-pay" id="dailyCta">990원으로 전체 풀이 열기</button>
+    </div>
+    <p class="daily-note">하루 운수는 재미와 참고용이야 · 큰 결정은 네가 직접 판단해 · KARI 만세력 기준</p>
   </section>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1476,6 +1700,7 @@ function applyCharTexts(){
 function selectChar(id, instant){
   if(!CHARS[id]) return;
   state.char = id;
+  syncSavedChar(id);
   if(instant || !charBooted){ charBooted = true; applyCharTexts(); return; }
   var art = $('.entry-art');
   if(charFadeTimer){ clearTimeout(charFadeTimer); charFadeTimer = null; }
@@ -1979,6 +2204,8 @@ function buildReveal(){
   $('#calcNote').textContent = note;
   $('#sheetLi1').textContent = lt[0];
   $('#sheetLi3').textContent = lt[2];
+  saveProfile(currentProfile());
+  updateDailyEntry();
 }
 
 /* ---------- 990원 시트 & 잠금 해제 ---------- */
@@ -2515,6 +2742,681 @@ function chatAnswerCore(raw){
   return null;
 }
 
+/* ==========================================================
+   v1.4: 오늘·내일 하루 운수 (일운) — 60갑자 일진 + 오프라인 규칙 엔진
+   - 1900-01-01 = 갑술(甲戌, idx 10) 기준 · KST(UTC+9) 자정 기준 오늘/내일
+   - 원국(년·월·일·시)과 일진 천간 십성 · 지지 합충형해파 · 오행 균형 대조
+   - 무료 · 서버 요청 0건 · 재미와 참고용 (단정·불길한 예언 금지)
+   ========================================================== */
+var DAILY_SAMHE = [
+  { key:'신자진', name:'신자진 삼합(수국)', el:'수', ko:'물', mem:[8,0,4] },
+  { key:'해묘미', name:'해묘미 삼합(목국)', el:'목', ko:'나무', mem:[11,3,7] },
+  { key:'인오술', name:'인오술 삼합(화국)', el:'화', ko:'불', mem:[2,6,10] },
+  { key:'사유축', name:'사유축 삼합(금국)', el:'금', ko:'쇠', mem:[5,9,1] }
+];
+var DAILY_DOHWA = [9, 0, 3, 6];                  /* 신자진→유 · 해묘미→자 · 인오술→묘 · 사유축→오 */
+var DAILY_YUKHAE = [7,6,5,4,3,2,1,0,11,10,9,8];  /* 子未 丑午 寅巳 卯辰 申亥 酉戌 */
+var DAILY_PA = [9,4,11,6,1,8,3,10,5,0,7,2];      /* 子酉 丑辰 寅亥 卯午 巳申 未戌 */
+var DAILY_HYUNG3 = [[2,5,8],[1,10,7]];           /* 인사신 · 축술미 삼형 */
+var DAILY_JAHYUNG = [4,6,9,11];                  /* 진·오·유·해 자형 */
+var DAILY_PAIR = {
+  '0-1':'자축','2-11':'인해','3-10':'묘술','4-9':'진유','5-8':'사신','6-7':'오미',
+  '0-3':'자묘','1-10':'축술','1-7':'축미','7-10':'술미','2-5':'인사','2-8':'인신',
+  '0-7':'자미','1-6':'축오','3-4':'묘진','8-11':'신해','9-10':'유술',
+  '0-9':'자유','1-4':'축진','3-6':'묘오',
+  '0-6':'자오','3-9':'묘유','4-10':'진술','5-11':'사해'
+};
+var DAILY_SIP = { '비견':2, '겁재':1, '식신':5, '상관':2, '편재':3, '정재':5, '편관':2, '정관':5, '편인':3, '정인':5 };
+var DAILY_SIP_LOVE = { '비견':0, '겁재':0, '식신':4, '상관':4, '편재':4, '정재':4, '편관':4, '정관':4, '편인':1, '정인':1 };
+var DAILY_LOVE_W = { samhe:18, banhap:5, yukhap:12, same:2, chung:-10, hyung:-6, hae:-3, pa:-3 };
+var DAILY_VOICE = {
+  yeonha:   { pre:'흥미롭네, ', post:' …이게 오늘의 결이야.' },
+  jeokwol:  { pre:'야, ', post:' …어때, 느낌 오지?' },
+  myohwa:   { pre:'어머, ', post:' …이게 내 눈에 걸린 오늘이야.' },
+  cheongun: { pre:'기록됐어, ', post:' …이게 오늘의 계산이야.' },
+  heukran:  { pre:'신탁하건대, ', post:' …오늘은 그렇게 기울어져 있어.' }
+};
+var DAILY_WORK_SIP = {
+  '비견':'내 편과 경쟁이 나란히 붙는 결 — 같이 버는 몫은 처음부터 나눠 정해 둬.',
+  '겁재':'속도는 빠른데 지출의 문이 열리기 쉬운 결 — 큰 지출은 하루 묵혔다가 결정해.',
+  '식신':'꾸준함이 그대로 결과로 쌓이는 결 — 미뤄 둔 작업 하나를 끝내기 좋아.',
+  '상관':'재능과 말이 밖으로 드러나는 결 — 작은 제안이나 발표를 꺼내 봐.',
+  '편재':'뜻밖의 거래와 연락이 들어오는 결 — 큰 판보다 작은 기회부터 주워 담아.',
+  '정재':'제대로 된 돈과 계약이 정리되는 결 — 정산·견적·약속을 확인하기 좋아.',
+  '편관':'마감과 압박이 몰리는 결 — 우선순위 하나만 잡고 나머지는 내일로 넘겨도 괜찮아.',
+  '정관':'책임과 자리가 가지런히 정리되는 결 — 해야 할 일을 순서대로 매듭지어.',
+  '편인':'혼자만의 생각이 깊어지는 결 — 공부나 기획에 몰입하기 좋아.',
+  '정인':'도움과 배움이 들어오는 결 — 귀인에게 가볍게 조언을 청해 봐.'
+};
+var DAILY_PEOPLE_SIP = {
+  '비견':'내 편과 어울리기 좋은 결 — 가까운 사람에게 먼저 안부를 건네 봐.',
+  '겁재':'감정이 앞서기 쉬운 결 — 농담의 온도는 조금만 낮춰.',
+  '식신':'말과 표정이 부드러워지는 결 — 같이 먹고 나누는 자리가 최고야.',
+  '상관':'표현이 빛나는 날 — 다만 직설은 부드러운 포장을 한 겹 해서.',
+  '편재':'사람을 넓게 만나기 좋은 결 — 첫인사가 인연을 열어 줘.',
+  '정재':'약속을 지키는 정직함이 매력이 되는 결 — 오늘의 만남은 진심으로.',
+  '편관':'긴장이 감정을 예민하게 하는 결 — 짐작하지 말고 한 번 물어봐.',
+  '정관':'예의가 매력이 되는 결 — 다정한 말 한마디가 관계를 정리해 줘.',
+  '편인':'혼자만의 시간이 편한 결 — 가까운 사람에게는 짧게라도 이유를 알려 줘.',
+  '정인':'정서가 따뜻해지는 결 — 오래된 인연에게 기대도 괜찮아.'
+};
+
+function dailyPairKo(a, b){ var lo = Math.min(a, b), hi = Math.max(a, b); return DAILY_PAIR[lo + '-' + hi] || (BR[a] + BR[b]); }
+function dayGanjiOf(y, m, d){
+  var idx = ((dayNum(y, m, d) + 10) % 60 + 60) % 60;
+  return { idx: idx, stem: idx % 10, branch: idx % 12, gz: STEM[idx % 10] + BR[idx % 12], gzH: STEM_H[idx % 10] + BR_H[idx % 12] };
+}
+function dailyTwoDays(){
+  var now = new Date(Date.now() + 9 * 3600000);   /* KST(UTC+9) 자정 기준 */
+  var y = now.getUTCFullYear(), m = now.getUTCMonth() + 1, d = now.getUTCDate();
+  var t = new Date(Date.UTC(y, m - 1, d) + 86400000);
+  var ty = t.getUTCFullYear(), tm = t.getUTCMonth() + 1, td = t.getUTCDate();
+  return [
+    { y: y, m: m, d: d, g: dayGanjiOf(y, m, d) },
+    { y: ty, m: tm, d: td, g: dayGanjiOf(ty, tm, td) }
+  ];
+}
+function dailyWeekday(y, m, d){ return ['일','월','화','수','목','금','토'][new Date(Date.UTC(y, m - 1, d)).getUTCDay()]; }
+function dailyTabLabel(day){ return day.m + '.' + day.d + ' (' + dailyWeekday(day.y, day.m, day.d) + ') · ' + day.g.gz + '일'; }
+function dailyYearLabel(day){ return day.y + '. ' + pad2(day.m) + '. ' + pad2(day.d) + '. (' + dailyWeekday(day.y, day.m, day.d) + ') · ' + day.g.gz + '(' + day.g.gzH + ')일'; }
+
+function dailyRelations(branches, tb){
+  var uniq = [];
+  branches.forEach(function(b){ if(typeof b === 'number' && b >= 0 && b < 12 && uniq.indexOf(b) < 0) uniq.push(b); });
+  var rels = [];
+  DAILY_SAMHE.forEach(function(S){
+    if(S.mem.indexOf(tb) < 0) return;
+    var others = S.mem.filter(function(x){ return x !== tb && uniq.indexOf(x) >= 0; });
+    if(others.length >= 2) rels.push({ key:'samhe', label:S.key + ' 삼합', short:S.name, weight:14, ko:S.ko, el:S.el, with:others, tone:'pos' });
+    else if(others.length === 1) rels.push({ key:'banhap', label:S.key + ' 반합', short:S.key + ' 반합(' + S.el + '국)', weight:6, ko:S.ko, el:S.el, with:others, tone:'pos' });
+  });
+  uniq.forEach(function(b){
+    if(HAP[tb] === b) rels.push({ key:'yukhap', label: dailyPairKo(tb, b) + '합', short: dailyPairKo(tb, b) + ' 육합', weight:8, with:[b], tone:'pos' });
+    if((tb + 6) % 12 === b) rels.push({ key:'chung', label: dailyPairKo(tb, b) + '충', short: dailyPairKo(tb, b) + ' 충', weight:-8, with:[b], tone:'neg' });
+    if(DAILY_YUKHAE[tb] === b) rels.push({ key:'hae', label: dailyPairKo(tb, b) + '해', short: dailyPairKo(tb, b) + ' 해', weight:-4, with:[b], tone:'neg' });
+    if(DAILY_PA[tb] === b) rels.push({ key:'pa', label: dailyPairKo(tb, b) + '파', short: dailyPairKo(tb, b) + ' 파', weight:-3, with:[b], tone:'neg' });
+    if(b !== tb){
+      var isH = false;
+      DAILY_HYUNG3.forEach(function(g){ if(g.indexOf(tb) >= 0 && g.indexOf(b) >= 0) isH = true; });
+      if((tb === 0 && b === 3) || (tb === 3 && b === 0)) isH = true;
+      if(isH) rels.push({ key:'hyung', label: dailyPairKo(tb, b) + '형', short: dailyPairKo(tb, b) + ' 형', weight:-5, with:[b], tone:'neg' });
+    } else if(DAILY_JAHYUNG.indexOf(tb) >= 0){
+      rels.push({ key:'hyung', label: BR[tb] + BR[tb] + '형', short: BR[tb] + ' 자형', weight:-5, with:[tb], tone:'neg' });
+    }
+  });
+  var coveredSame = false;
+  rels.forEach(function(r){ if(r.key === 'hyung' && r.with.indexOf(tb) >= 0) coveredSame = true; });
+  if(!coveredSame && uniq.indexOf(tb) >= 0) rels.push({ key:'same', label: BR[tb] + ' 겹침', short: BR[tb] + ' 글자 겹침', weight:2, with:[tb], tone:'pos' });
+  return rels;
+}
+
+function dailyLackStrong(p){
+  var arr = [p.ohaeng['목'], p.ohaeng['화'], p.ohaeng['토'], p.ohaeng['금'], p.ohaeng['수']];
+  var lackOrder = [1,0,2,3,4], strongOrder = [4,1,0,3,2];
+  var lack = lackOrder.reduce(function(a, b){ return arr[b] < arr[a] ? b : a; }, lackOrder[0]);
+  var strong = strongOrder.reduce(function(a, b){ return arr[b] > arr[a] ? b : a; }, strongOrder[0]);
+  return { arr: arr, lack: lack, strong: strong, lackN: arr[lack], strongN: arr[strong] };
+}
+
+function dailySummaryText(lead, g){
+  if(!lead) return '특별한 부딪힘 없이 평온하게 도는 날 — 하던 흐름을 차분히 이어 가면 충분한 결이야.';
+  if(lead.key === 'samhe') return lead.short + '이 완성되는 날 — ' + lead.ko + '의 기운이 한데 모여 사람과 일이 크게 트이는 결이야.';
+  if(lead.key === 'banhap') return lead.short + '이 걸리는 날 — ' + lead.ko + '의 기운이 곁에서 힘을 보태 주는 결이야.';
+  if(lead.key === 'yukhap') return lead.label + '(육합)이 걸리는 날 — 서로 끌어당기는 기운이라 일도 사람도 술술 풀리는 결이야.';
+  if(lead.key === 'chung') return lead.label + '이 걸리는 날 — 기운이 부딪히니 말과 지출을 반 박자 늦추면 좋은 날이야.';
+  if(lead.key === 'hyung') return lead.label + '이 걸리는 날 — 같은 자리에서 맴돌기 쉬우니 확인 한 번 더 챙기는 날이야.';
+  if(lead.key === 'hae') return lead.label + '가 걸리는 날 — 작은 어긋남이 있으니 말을 아끼면 좋은 날이야.';
+  if(lead.key === 'pa') return lead.label + '가 걸리는 날 — 약속이 흐트러지기 쉬우니 한 번 더 확인하는 날이야.';
+  if(lead.key === 'same') return BR[g.branch] + ' 글자가 겹치는 날 — 내 기운이 또렷해져 판단을 믿어도 좋은 날이야.';
+  return '평온하게 도는 날이야.';
+}
+function dailyGist(d){
+  var g = d.g, lead = d.lead;
+  if(!lead) return d.dayWord + ' ' + g.gz + '일 — 특별히 부딪히는 결 없이 평온한 흐름이야.';
+  if(lead.key === 'samhe') return d.dayWord + ' ' + g.gz + '일 — ' + lead.short + '이 완성돼 ' + lead.ko + '의 기운이 한데 모이는 날이야.';
+  if(lead.key === 'banhap') return d.dayWord + ' ' + g.gz + '일 — ' + lead.short + '이 걸려 ' + lead.ko + '의 기운이 곁에서 힘을 보태는 날이야.';
+  if(lead.key === 'yukhap') return d.dayWord + ' ' + g.gz + '일 — ' + lead.label + '이 끌어당겨 일도 사람도 술술 풀리는 날이야.';
+  if(lead.key === 'chung') return d.dayWord + ' ' + g.gz + '일 — ' + lead.label + '이 부딪혀 마음이 살짝 예민해지는 날이야.';
+  if(lead.key === 'hyung') return d.dayWord + ' ' + g.gz + '일 — ' + lead.label + '이 걸려 같은 자리에서 맴돌기 쉬운 날이야.';
+  if(lead.key === 'hae') return d.dayWord + ' ' + g.gz + '일 — ' + lead.label + '가 걸려 작은 어긋남이 있기 쉬운 날이야.';
+  if(lead.key === 'pa') return d.dayWord + ' ' + g.gz + '일 — ' + lead.label + '가 걸려 약속이 흐트러지기 쉬운 날이야.';
+  return d.dayWord + ' ' + g.gz + '일 — ' + BR[g.branch] + ' 글자가 겹쳐 내 기운이 또렷해지는 날이야.';
+}
+
+function dailyWorkText(d){
+  var base = DAILY_WORK_SIP[d.sip] || '';
+  var pos = d.pos, neg = d.neg, rel;
+  var pm = { samhe:'사람과 일이 한데 모여', banhap:'곁의 조력자가 힘을 보태 줘', yukhap:'거래와 인연이 부드럽게 이어져', same:'내 기운이 또렷해져' };
+  var nm = { chung:'말과 지출이 엇갈리기 쉬우니 결정은 반 박자 늦춰', hyung:'같은 실수를 되풀이하기 쉬우니 확인 한 번 더 챙겨', hae:'작은 오해가 끼기 쉬우니 말은 짧고 분명하게 해', pa:'약속이 어그러지기 쉬우니 시간·장소를 다시 확인해' };
+  if(pos && neg) rel = '오늘은 ' + (pm[pos.key] || '') + '. 다만 ' + (nm[neg.key] || '') + '.';
+  else if(pos) rel = '오늘은 ' + (pm[pos.key] || '') + ' — 하던 일을 밀어붙이기 좋은 결이야.';
+  else if(neg) rel = '오늘은 ' + (nm[neg.key] || '') + '.';
+  else rel = '부딪히는 기운 없이 평온하니 하던 일을 차분히 이어 가면 충분해.';
+  return base + ' ' + rel;
+}
+function dailyPeopleText(d){
+  var base = DAILY_PEOPLE_SIP[d.sip] || '';
+  var pos = d.pos, neg = d.neg;
+  var pt = { samhe:'기운이 모여 좋아하는 사람과 마음이 잘 통하는 날이야.', banhap:'곁의 사람 하나가 마음의 힘이 돼 주는 날이야.', yukhap:'끌림과 화합의 기운이 돌아, 먼저 건넨 온기 한마디가 크게 돌아와.', same:'내 마음이 또렷해져 좋아하는 것도 분명해지는 날이야.' };
+  var nt = { chung:'다만 부딪히는 기운이 있어 서운함을 바로 말로 새기지 말고 한 박자 쉬어.', hyung:'다만 맴도는 기운이 있어 가까울수록 예의 한 글자가 필요해.', hae:'다만 어긋남이 끼기 쉬우니 짐작하지 말고 한 번 물어봐.', pa:'다만 약속이 흐트러지기 쉬우니 시간·장소를 다시 확인해.' };
+  var rel = '';
+  if(pos) rel += (pt[pos.key] || '');
+  if(neg) rel += (rel ? ' ' : '') + (nt[neg.key] || '');
+  if(!rel) rel = '평온한 공기가 도는 날이야 — 가벼운 안부 한 줄이면 충분해.';
+  return base + ' ' + rel;
+}
+function dailyCondText(d){
+  var ls = d.ls, parts = [];
+  var lackKo = EL[ls.lack].ko, strongKo = EL[ls.strong].ko;
+  if(d.lackHit) parts.push('얇은 ' + lackKo + ' 기운이 오늘 채워져 — ' + KB.oh[lackKo].h + ' 하나만 해도 몸이 반응해.');
+  else if(d.overHit) parts.push('넘치는 ' + strongKo + ' 기운이 한 번 더 도는 날 — 무리한 일정은 덜고 ' + KB.oh[strongKo].h + '로 가라앉혀.');
+  else parts.push('컨디션은 무난하게 고른 편 — 무리만 안 하면 밤까지 힘이 남아.');
+  if(d.neg){
+    if(d.neg.key === 'chung') parts.push('마음이 급해지기 쉬우니 숨을 길게 고르고, 잠들기 전 불을 한 단계 낮춰.');
+    else if(d.neg.key === 'hyung') parts.push('몸이 굳기 쉬우니 어깨를 한 번 펴고 짧게라도 걸어 봐.');
+    else parts.push('평소보다 일찍 쉬면 훨씬 개운해.');
+  } else if(d.pos && d.pos.key === 'samhe') parts.push('기운이 모이는 날이라 저녁엔 조금 붐비겠지만 기분은 가벼워.');
+  return parts.join(' ');
+}
+function dailyTipFor(d){
+  var ls = d.ls, lackKo = EL[ls.lack].ko, oh = KB.oh[lackKo];
+  var line = '부족한 ' + lackKo + ' 기운을 채우려면 — ' + EL_TIP[ls.lack].tip.replace(/포인트\s*/g, '');
+  if(d.overHit) line += ' 넘치는 ' + EL[ls.strong].ko + ' 기운은 덜어내기: ' + KB.oh[EL[ls.strong].ko].ea;
+  return { color: oh.c.join(' · '), food: oh.f, action: oh.h, line: line };
+}
+
+function dailyAnalyze(p, day, call, charId, word){
+  var g = day.g, tb = g.branch, ts = g.stem;
+  var sip = sipseong(p.day.s, ts);
+  var brs = [p.year.b, p.month.b, p.day.b, p.hour ? p.hour.b : null];
+  var rels = dailyRelations(brs, tb);
+  var ls = dailyLackStrong(p);
+  var dayEls = [STEM_EL[ts], BR_EL[tb]];
+  var lackHit = dayEls.indexOf(ls.lack) >= 0;
+  var overHit = ls.strongN >= 3 && dayEls.indexOf(ls.strong) >= 0;
+  var elScore = 0;
+  if(lackHit) elScore += (ls.lackN === 0 ? 6 : 5);
+  if(overHit) elScore -= (ls.strongN >= 4 ? 4 : 3);
+  var relScore = rels.reduce(function(a, r){ return a + r.weight; }, 0);
+  var score = Math.max(58, Math.min(94, Math.round(72 + (DAILY_SIP[sip] || 0) + relScore + elScore)));
+  var pos = rels.filter(function(r){ return r.weight > 0; }).sort(function(a, b){ return b.weight - a.weight; })[0] || null;
+  var neg = rels.filter(function(r){ return r.weight < 0; }).sort(function(a, b){ return a.weight - b.weight; })[0] || null;
+  var lead = (pos && (!neg || pos.weight >= Math.abs(neg.weight))) ? pos : neg;
+  var band = score >= 85 ? '활짝 트이는 흐름' : score >= 76 ? '부드럽게 도는 흐름' : score >= 67 ? '무난한 흐름' : '천천히 가면 좋은 흐름';
+  var d = {
+    g: g, dayWord: word, sip: sip, rels: rels, pos: pos, neg: neg, lead: lead,
+    ls: ls, lackHit: lackHit, overHit: overHit, score: score, band: band
+  };
+  d.summary = dailySummaryText(lead, g);
+  if(pos && neg && lead === pos){
+    var sn = { chung:'이 걸려 말과 지출이 엇갈리기 쉬우니 한 박자 늦춰.', hyung:'이 걸려 같은 자리에서 맴돌기 쉬우니 확인 한 번 더.', hae:'가 걸려 작은 어긋남이 있으니 말을 아껴.', pa:'가 걸려 약속이 흐트러지기 쉬우니 한 번 더 확인해.' };
+    d.summary += ' 다만 ' + neg.label + (sn[neg.key] || '');
+  } else if(pos && neg && lead === neg){
+    d.summary += ' 그래도 ' + pos.label + ' 기운이 함께 있어.';
+  }
+  d.gist = dailyGist(d);
+  var vo = DAILY_VOICE[charId] || DAILY_VOICE.yeonha;
+  d.charLine = vo.pre + call.callVoc + '. ' + d.gist + vo.post.replace(/오늘/g, word);
+  d.work = dailyWorkText(d);
+  d.people = dailyPeopleText(d);
+  d.cond = dailyCondText(d);
+  d.tip = dailyTipFor(d);
+  return d;
+}
+
+/* ---------- v1.4: 애정·스킨십 무드 (오늘 밤 vs 내일 새벽) ---------- */
+function dailyDohwa(p){
+  var out = [];
+  [p.year.b, p.day.b].forEach(function(b){
+    for(var g = 0; g < DAILY_SAMHE.length; g++){
+      if(DAILY_SAMHE[g].mem.indexOf(b) >= 0){ var dw = DAILY_DOHWA[g]; if(out.indexOf(dw) < 0) out.push(dw); }
+    }
+  });
+  return out;
+}
+function nightMood(p, g){
+  var tb = g.branch, ts = g.stem;
+  var brs = [p.year.b, p.month.b, p.day.b, p.hour ? p.hour.b : null];
+  var rels = dailyRelations(brs, tb);
+  var dohwa = dailyDohwa(p).indexOf(tb) >= 0;
+  var sip = sipseong(p.day.s, ts);
+  var ls = dailyLackStrong(p);
+  var dayEls = [STEM_EL[ts], BR_EL[tb]];
+  var lackHit = dayEls.indexOf(ls.lack) >= 0;
+  var overHit = ls.strongN >= 3 && dayEls.indexOf(ls.strong) >= 0;
+  var score = 60 + (DAILY_SIP_LOVE[sip] || 0) + (dohwa ? 12 : 0) + (lackHit ? 5 : 0) - (overHit ? 3 : 0);
+  rels.forEach(function(r){ score += (DAILY_LOVE_W[r.key] || 0); });
+  score = Math.max(40, Math.min(98, Math.round(score)));
+  var sorted = rels.slice().sort(function(a, b){ return b.weight - a.weight; });
+  var notes = [];
+  if(dohwa) notes.push({ text:'도화살', tone:'pos' });
+  sorted.forEach(function(r){ notes.push({ text: r.key === 'samhe' ? r.short : r.label, tone: r.weight > 0 ? 'pos' : 'neg' }); });
+  var topPos = rels.filter(function(r){ return r.weight > 0; }).sort(function(a, b){ return b.weight - a.weight; })[0] || null;
+  var topNeg = rels.filter(function(r){ return r.weight < 0; }).sort(function(a, b){ return a.weight - b.weight; })[0] || null;
+  return { g: g, score: score, notes: notes, dohwa: dohwa, rels: rels, sip: sip, topPos: topPos, topNeg: topNeg };
+}
+function stemHapName(a, b){
+  var names = ['갑기합','을경합','병신합','정임합','무계합'];
+  var lo = Math.min(a, b), hi = Math.max(a, b);
+  if(hi - lo === 5) return names[lo];
+  return '';
+}
+function moodNegTip(key){
+  if(key === 'chung') return '말은 한 박자 부드럽게.';
+  if(key === 'hyung') return '조급해하지 말고 천천히.';
+  if(key === 'hae') return '짐작하지 말고 한 번 물어봐.';
+  return '약속과 분위기를 한 번 더 확인해.';
+}
+function moodNotesHtml(notes){
+  if(!notes || !notes.length) return '<i class="note neu">평온</i>';
+  return notes.map(function(n){ return '<i class="note ' + n.tone + '">' + esc(n.text) + '</i>'; }).join('');
+}
+function soloPickHtml(a, b){
+  var d = a.score - b.score;
+  if(d === 0) return '두 밤이 비슷한 결이야 — <b>오늘 밤</b>은 은근하게, <b>내일 새벽</b>은 조금 더 가까이 다가가 봐.';
+  var win = d > 0 ? a : b;
+  var label = d > 0 ? '오늘 밤(자정 전)' : '내일 새벽(자정 후)';
+  var reason;
+  if(win.dohwa && win.topPos) reason = '도화살에 ' + win.topPos.label + '까지 겹쳐 끌림이 한층 오르는 밤이야.';
+  else if(win.dohwa) reason = '도화살이 드는 밤이라 눈빛만으로도 공기가 달라져.';
+  else if(win.topPos && win.topPos.key === 'samhe') reason = win.topPos.short + '이 완성되는 밤이라 기운이 한데 모여.';
+  else if(win.topPos && win.topPos.key === 'banhap') reason = win.topPos.short + '이 걸려 기운이 곁에서 받쳐 줘.';
+  else if(win.topPos && win.topPos.key === 'yukhap') reason = win.topPos.label + '이 끌어당기는 밤이라 마음이 부드럽게 열려.';
+  else if(win.topPos) reason = win.topPos.label + '이 도는 밤이라 기분이 한결 가벼워.';
+  else reason = '상대적으로 덜 부딪히는 결이야.';
+  var tail = win.topNeg ? ' ' + win.topNeg.label + '이 있으니 ' + moodNegTip(win.topNeg.key) : '';
+  return '<b>' + label + '</b>이 더 잘 맞아 — ' + reason + tail;
+}
+function moodSoloHtml(ctx){
+  var a = ctx.moodToday, b = ctx.moodTomorrow;
+  var d = a.score - b.score;
+  var bestA = d >= 0, bestB = d <= 0;
+  function card(m, key, best){
+    return '<div class="mood-night' + (best ? ' best' : '') + '" data-mood="' + key + '">'
+      + '<span class="mn-when">' + (key === 'today' ? '오늘 밤 · 자정 전' : '내일 새벽 · 자정 후') + '</span>'
+      + '<span class="mn-gz">' + m.g.gz + '일</span>'
+      + '<div class="mn-score-row"><b class="mn-score">' + m.score + '</b><span class="mn-label">무드 지수</span></div>'
+      + '<div class="mn-notes">' + moodNotesHtml(m.notes) + '</div>'
+      + '</div>';
+  }
+  var win = d > 0 ? a : (d < 0 ? b : a);
+  var winKey = d > 0 ? 'today' : (d < 0 ? 'tomorrow' : 'today');
+  var ls = dailyLackStrong(ctx.kari);
+  var lackKo = EL[ls.lack].ko;
+  var tips = [];
+  if(win.dohwa) tips.push('<b>워밍업</b>눈빛과 가벼운 손끝부터 — 말보다 분위기가 먼저 열리는 밤이야.');
+  else if(win.topPos && (win.topPos.key === 'samhe' || win.topPos.key === 'yukhap' || win.topPos.key === 'banhap')) tips.push('<b>워밍업</b>좋아하는 노래 한 곡 틀고 가까이 앉아, 오늘 있었던 일을 먼저 물어봐.');
+  else if(win.topNeg) tips.push('<b>워밍업</b>마음이 급해지기 쉬운 밤 — 불을 한 단계 낮추고 목소리부터 부드럽게.');
+  else tips.push('<b>워밍업</b>조명 한 단계 낮추고 좋아하는 향 하나 — 그걸로 분위기 스위치는 켜진 거야.');
+  tips.push('<b>조명·분위기</b>네게 얇은 ' + lackKo + ' 기운은 ' + KB.oh[lackKo].c[0] + ' 계열 소품이나 조명이 채워 줘.');
+  tips.push('<b>텐션 오르는 시간</b>' + (winKey === 'today' ? '저녁 10시~자정 사이' : '새벽 0시~2시 사이') + ' — 그때 먼저 손끝을 가볍게 대 봐.');
+  return '<div class="mood-vs">' + card(a, 'today', bestA) + card(b, 'tomorrow', bestB) + '</div>'
+    + '<p class="mood-pick" id="moodPick">' + soloPickHtml(a, b) + '</p>'
+    + '<ul class="mood-tips">' + tips.map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ul>';
+}
+
+/* ---------- v1.4: 프로필 저장 (localStorage · 실패 시 조용히 무시) ---------- */
+var PROFILE_KEY = 'sinifatum_profile_v1';
+var coupleState = { cal: 'solar' };
+function readSavedProfile(){
+  try {
+    var raw = localStorage.getItem(PROFILE_KEY);
+    if(!raw) return null;
+    var p = JSON.parse(raw);
+    if(!p || !p.name || !(p.y > 1800) || !(p.m >= 1 && p.m <= 12) || !(p.d >= 1 && p.d <= 31)) return null;
+    if(p.cal !== 'lunar') p.cal = 'solar';
+    if(typeof p.hour !== 'number') p.hour = null;
+    if(p.hour != null && (p.hour < 0 || p.hour > 11)) p.hour = null;
+    if(!CHARS[p.char]) p.char = 'yeonha';
+    if(!CONCERN[p.concern]) p.concern = 'general';
+    if(p.gender !== 'F') p.gender = 'M';
+    return p;
+  } catch(e){ return null; }
+}
+function saveProfile(pf){
+  try { localStorage.setItem(PROFILE_KEY, JSON.stringify(pf)); } catch(e){}
+}
+function syncSavedChar(id){
+  try { var sp = readSavedProfile(); if(sp && sp.char !== id){ sp.char = id; saveProfile(sp); } } catch(e){}
+}
+function currentProfile(){
+  var cal = state.cal === 'lunar' ? 'lunar' : 'solar';
+  var y, m, d, leap = 0;
+  if(cal === 'lunar' && state.lunarInput){
+    y = state.lunarInput.y; m = state.lunarInput.m; d = state.lunarInput.d; leap = state.lunarInput.leap ? 1 : 0;
+  } else if(state.solar){ y = state.solar[0]; m = state.solar[1]; d = state.solar[2]; }
+  else return null;
+  return { v: 1, name: state.name, cal: cal, y: y, m: m, d: d, leap: leap,
+    hour: (state.hour == null ? null : state.hour), gender: state.gender === 'F' ? 'F' : 'M',
+    char: state.char, concern: state.concern || 'general', savedAt: Date.now() };
+}
+function kariFromProfile(pf){
+  if(!pf) return null;
+  var sy, sm, sd;
+  if(pf.cal === 'lunar'){
+    var sol = lunarToSolar(pf.y, pf.m, pf.d, !!pf.leap);
+    if(!sol) return null;
+    sy = sol.y; sm = sol.m; sd = sol.d;
+  } else { sy = pf.y; sm = pf.m; sd = pf.d; }
+  var hb = (pf.hour == null) ? null : pf.hour;
+  var hourOfDay = (hb == null) ? 12 : (hb === 0 ? 0 : hb * 2);
+  var p = computeSaju({ y: sy, m: sm, d: sd, h: hourOfDay, noHour: hb == null });
+  if(!p || p.error) return null;
+  return p;
+}
+function restoreReadingFromProfile(pf){
+  if(!pf) return false;
+  var sol;
+  if(pf.cal === 'lunar'){
+    var s = lunarToSolar(pf.y, pf.m, pf.d, !!pf.leap);
+    if(!s) return false;
+    sol = [s.y, s.m, s.d];
+    state.lunarLeap = pf.leap ? 1 : 0;
+    state.lunarInput = { y: pf.y, m: pf.m, d: pf.d, leap: !!pf.leap };
+  } else {
+    sol = [pf.y, pf.m, pf.d];
+    state.lunarLeap = 0; state.lunarInput = null;
+  }
+  state.name = pf.name;
+  state.cal = pf.cal;
+  state.solar = sol;
+  state.hour = (typeof pf.hour === 'number') ? pf.hour : null;
+  state.gender = pf.gender === 'F' ? 'F' : 'M';
+  state.concern = CONCERN[pf.concern] ? pf.concern : 'general';
+  if(CHARS[pf.char]) state.char = pf.char;
+  applyCharTexts();
+  state.calc = computeAll();
+  buildReveal();
+  go('reveal');
+  return true;
+}
+
+/* ---------- v1.4: 하루 운수 시트 렌더 · 열기/닫기 ---------- */
+var dailyCtx = null;
+function buildDailyCtx(pf, kari, from){
+  var days = dailyTwoDays();
+  var call = buildCallNames(pf.name);
+  var charId = CHARS[pf.char] ? pf.char : state.char;
+  var ctx = { profile: pf, kari: kari, call: call, char: charId, from: from, days: days };
+  ctx.dayData = [
+    dailyAnalyze(kari, days[0], call, charId, '오늘'),
+    dailyAnalyze(kari, days[1], call, charId, '내일')
+  ];
+  ctx.moodToday = nightMood(kari, days[0].g);
+  ctx.moodTomorrow = nightMood(kari, days[1].g);
+  dailyCtx = ctx;
+  return ctx;
+}
+function updateDailyEntry(){
+  var dd = dailyTwoDays();
+  var el = $('#dailyOpenGz');
+  if(el) el.textContent = '오늘 ' + dd[0].g.gz + '일 · 내일 ' + dd[1].g.gz + '일';
+}
+function applySavedQuick(){
+  var sp = readSavedProfile();
+  var btn = $('#dailyQuick');
+  if(!btn) return;
+  if(!sp){ btn.classList.add('hidden'); return; }
+  var call = buildCallNames(sp.name);
+  $('#dailyQuickTitle').textContent = call.callNim + ', 오늘의 운세 바로 볼까요?';
+  var dd = dailyTwoDays();
+  $('#dailyQuickSub').textContent = '오늘 ' + dd[0].g.gz + '일 · 내일 ' + dd[1].g.gz + '일 — 저장된 사주로 바로';
+  btn.classList.remove('hidden');
+  if(CHARS[sp.char]) state.char = sp.char;
+}
+function openDailyFromEntry(){
+  var sp = readSavedProfile(); if(!sp) return;
+  var kari = kariFromProfile(sp);
+  if(!kari){ toast('저장된 생일로 사주를 계산하지 못했어요. 다시 넣어 주세요.'); return; }
+  if(CHARS[sp.char] && state.char !== sp.char){ state.char = sp.char; applyCharTexts(); }
+  buildDailyCtx(sp, kari, 'entry');
+  openDaily('today');
+}
+function openDailyFromReveal(){
+  if(!state.calc || !state.kari) return;
+  var pf = currentProfile(); if(!pf) return;
+  buildDailyCtx(pf, state.kari, 'reveal');
+  openDaily('today');
+}
+function openDaily(dayKey){
+  var ctx = dailyCtx; if(!ctx) return;
+  $('#dailyTitleName').textContent = ctx.call.callNim;
+  $('#dailyTabTodaySub').textContent = dailyTabLabel(ctx.days[0]);
+  $('#dailyTabTomorrowSub').textContent = dailyTabLabel(ctx.days[1]);
+  $('#dailyAvatar').setAttribute('aria-label', CHARS[ctx.char].name);
+  $('#dailyWho').textContent = CHARS[ctx.char].name;
+  resetCoupleForm();
+  $('#moodSub').textContent = '자정 전 ' + ctx.days[0].g.gz + '일과 자정 후 ' + ctx.days[1].g.gz + '일 — 어느 쪽이 더 잘 맞는 밤인지 볼까?';
+  $('#moodSolo').innerHTML = moodSoloHtml(ctx);
+  renderDaily(dayKey || 'today');
+  updateDailyCta();
+  closeSheet();
+  $('#dailyBackdrop').classList.add('on');
+  $('#dailySheet').classList.add('on');
+  $('#dailySheet').scrollTop = 0;
+}
+function closeDaily(){
+  var bd = $('#dailyBackdrop'), sh = $('#dailySheet');
+  if(bd) bd.classList.remove('on');
+  if(sh) sh.classList.remove('on');
+}
+function resetCoupleForm(){
+  if(!$('#coupleForm')) return;
+  $('#pYear').value = ''; $('#pMonth').value = ''; $('#pDay').value = '';
+  $('#coupleErr').textContent = '';
+  $('#coupleOut').classList.add('hidden'); $('#coupleOut').innerHTML = '';
+  $('#coupleForm').classList.add('hidden');
+  $('#coupleToggle').setAttribute('aria-expanded', 'false');
+  coupleState.cal = 'solar';
+  $$('.pcal-btn').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-pcal') === 'solar'); });
+}
+function renderDaily(dayKey){
+  var ctx = dailyCtx; if(!ctx) return;
+  var i = dayKey === 'tomorrow' ? 1 : 0;
+  var day = ctx.days[i], d = ctx.dayData[i];
+  $$('.daily-tab').forEach(function(b){
+    var on = b.getAttribute('data-daily') === dayKey;
+    b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  $('#dailyTitleDay').textContent = dayKey === 'tomorrow' ? '내일' : '오늘';
+  $('#dailyScoreLabel').textContent = (dayKey === 'tomorrow' ? '내일' : '오늘') + ' 지수';
+  $('#dailyScore').textContent = String(d.score);
+  $('#dailyDate').textContent = dailyYearLabel(day);
+  var chips = '<span class="dh-chip">천간 십성 <b>' + esc(d.sip) + '</b></span>';
+  chips += '<span class="dh-chip">지지 <b>' + esc(d.lead ? d.lead.label : '평온') + '</b></span>';
+  if(d.lackHit) chips += '<span class="dh-chip">부족 기운 <b>' + EL[d.ls.lack].ko + ' 보충</b></span>';
+  if(d.overHit) chips += '<span class="dh-chip">과다 기운 <b>' + EL[d.ls.strong].ko + ' 주의</b></span>';
+  $('#dailyChips').innerHTML = chips;
+  $('#dailyBand').textContent = d.band;
+  $('#dailyGauge').style.width = Math.max(8, Math.min(100, d.score)) + '%';
+  $('#dailySummary').textContent = d.summary;
+  $('#dailyVoiceText').textContent = d.charLine;
+  $('#dailyCardWork').textContent = d.work;
+  $('#dailyCardPeople').textContent = d.people;
+  $('#dailyCardCond').textContent = d.cond;
+  $('#dailyTipLack').textContent = '부족한 ' + EL[d.ls.lack].ko + ' 기운 보충' + (d.overHit ? ' · 넘치는 ' + EL[d.ls.strong].ko + ' 덜어내기' : '');
+  $('#dailyTipColor').textContent = d.tip.color;
+  $('#dailyTipFood').textContent = d.tip.food;
+  $('#dailyTipAction').textContent = d.tip.action;
+  $('#dailyTipLine').textContent = d.tip.line;
+}
+function updateDailyCta(){
+  var ctx = dailyCtx; if(!ctx) return;
+  var btn = $('#dailyCta'), sub = $('#moodIntimacySub');
+  if(!btn) return;
+  if(ctx.from === 'entry'){
+    btn.textContent = '990원으로 전체 풀이 열기';
+    if(sub) sub.textContent = '990원 전체 풀이를 연 뒤 이어져요';
+  } else if(state.unlocked){
+    btn.textContent = '더 깊은 풀이 이어 보기';
+    if(sub) sub.textContent = (state.purchases && state.purchases.intimacy) ? '이미 열린 은밀한 속궁합 심화 보기' : '한 단계 더 깊은 끌림·주도권·호흡 풀이';
+  } else {
+    btn.textContent = '990원으로 전체 풀이 열기';
+    if(sub) sub.textContent = '990원 전체 풀이를 연 뒤 이어져요';
+  }
+}
+function dailyCtaClick(){
+  if(PLATFORM.play) return;
+  var ctx = dailyCtx; if(!ctx) return;
+  var fromEntry = (ctx.from === 'entry');
+  closeDaily();
+  if(fromEntry){
+    var sp = readSavedProfile();
+    if(sp && restoreReadingFromProfile(sp) && !state.unlocked) openSheet();
+    return;
+  }
+  if(state.unlocked){
+    var up = $('#upsellSection');
+    if(up && !up.classList.contains('hidden')){
+      var sc = $('#revealScroll');
+      var top = Math.max(0, up.offsetTop - 70);
+      try { sc.scrollTo({ top: top, behavior: 'smooth' }); } catch(e){ sc.scrollTop = top; }
+    } else toast('전체 풀이는 이미 열려 있어요.');
+  } else {
+    openSheet();
+  }
+}
+function moodIntimacyClick(){
+  if(PLATFORM.play) return;
+  var ctx = dailyCtx; if(!ctx) return;
+  var fromEntry = (ctx.from === 'entry');
+  closeDaily();
+  if(fromEntry){
+    var sp = readSavedProfile();
+    if(!(sp && restoreReadingFromProfile(sp))) return;
+  }
+  if(state.purchases && state.purchases.intimacy){
+    var sec = $('#intimacyProSection');
+    if(sec && !sec.classList.contains('hidden')){
+      var sc = $('#revealScroll');
+      var top = Math.max(0, sec.offsetTop - 70);
+      try { sc.scrollTo({ top: top, behavior: 'smooth' }); } catch(e){ sc.scrollTop = top; }
+      toast('은밀한 속궁합 심화가 이미 열려 있어요.');
+    }
+    return;
+  }
+  if(state.unlocked){
+    var b = $('#buy3900');
+    if(b && !b.disabled) b.click();
+  } else {
+    openSheet();
+  }
+}
+function getCouplePartner(){
+  var cal = coupleState.cal;
+  var ys = ($('#pYear').value || '').replace(/[^0-9]/g, '');
+  var ms = ($('#pMonth').value || '').replace(/[^0-9]/g, '');
+  var ds = ($('#pDay').value || '').replace(/[^0-9]/g, '');
+  if(ys.length !== 4) return { error: '상대 태어난 해 네 자리를 적어 줘.' };
+  var y = +ys, m = +ms, d = +ds;
+  if(y < 1900 || y > 2010) return { error: '상대 생일은 1900~2010년 사이로 적어 줘.' };
+  if(!(m >= 1 && m <= 12) || !(d >= 1 && d <= 31)) return { error: '상대 생일의 달과 날을 확인해 줘.' };
+  if(cal === 'lunar'){
+    var info = lunarMonthInfo(y, m, false);
+    if(!info) return { error: '음력 ' + y + '년 ' + m + '월은 없어. 다시 확인해 줘.' };
+    if(d > info.days) return { error: '음력 그 달엔 ' + d + '일이 없어. 다시 확인해 줘.' };
+    var sol = lunarToSolar(y, m, d, false);
+    if(!sol) return { error: '상대 음력 생일을 양력으로 바꾸지 못했어.' };
+    return { cal: 'lunar', y: y, m: m, d: d, solar: sol };
+  }
+  var dt = new Date(Date.UTC(y, m - 1, d));
+  if(dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return { error: '달력에 없는 날짜야. 다시 확인해 줘.' };
+  return { cal: 'solar', y: y, m: m, d: d, solar: { y: y, m: m, d: d } };
+}
+function computeCouple(){
+  var ctx = dailyCtx; if(!ctx) return null;
+  var pf = getCouplePartner();
+  if(pf.error){ $('#coupleErr').textContent = pf.error; $('#coupleOut').classList.add('hidden'); return null; }
+  $('#coupleErr').textContent = '';
+  var pk = computeSaju({ y: pf.solar.y, m: pf.solar.m, d: pf.solar.d, h: 12, noHour: true });
+  if(!pk || pk.error){ $('#coupleErr').textContent = '상대 생일을 계산하지 못했어. 다시 확인해 줘.'; return null; }
+  var hap = stemHapName(ctx.kari.day.s, pk.day.s);
+  var nights = [0, 1].map(function(i){
+    var g = ctx.days[i].g;
+    var a = i === 0 ? ctx.moodToday : ctx.moodTomorrow;
+    var b = nightMood(pk, g);
+    var sc = Math.round((a.score + b.score) / 2) + (hap ? 6 : 0);
+    sc = Math.max(40, Math.min(99, sc));
+    return { key: i === 0 ? 'today' : 'tomorrow', g: g, self: a, partner: b, score: sc };
+  });
+  return { hap: hap, nights: nights, partnerKari: pk };
+}
+function moodWhy(which, m){
+  if(m.dohwa && m.topPos) return (which === 'mid' ? '도화살에 ' + m.topPos.label + '까지 겹쳐 끌림이 크고' : '도화살에 ' + m.topPos.label + '까지 겹쳐 끌림이 커');
+  if(m.dohwa) return (which === 'mid' ? '도화살이 들어 눈빛부터 달라지고' : '도화살이 들어 눈빛부터 달라져');
+  if(m.topPos && m.topPos.key === 'samhe') return (which === 'mid' ? m.topPos.short + '이 완성돼 기운이 모이고' : m.topPos.short + '이 완성돼 기운이 모여');
+  if(m.topPos && m.topPos.key === 'banhap') return (which === 'mid' ? m.topPos.short + '이 걸려 힘이 보태지고' : m.topPos.short + '이 걸려 힘이 보태져');
+  if(m.topPos && m.topPos.key === 'yukhap') return (which === 'mid' ? m.topPos.label + '이 끌어당기고' : m.topPos.label + '이 끌어당겨');
+  if(m.topPos) return (which === 'mid' ? m.topPos.label + '이 돌고' : m.topPos.label + '이 돌아');
+  if(m.topNeg) return (which === 'mid' ? m.topNeg.label + '이 있어 조심스럽지만' : m.topNeg.label + '이 있어 조심스러워');
+  return (which === 'mid' ? '차분하게 흐르고' : '차분하게 흘러');
+}
+function couplePickHtml(res){
+  var a = res.nights[0], b = res.nights[1];
+  var d = a.score - b.score;
+  if(d === 0) return '오늘 밤과 내일 새벽, <b>두 밤이 비슷하게 잘 맞아</b> — 오늘 밤은 은근하게, 내일 새벽은 조금 더 가까이 다가가 봐.';
+  var win = d > 0 ? a : b;
+  var label = d > 0 ? '오늘 밤(자정 전)' : '내일 새벽(자정 후)';
+  var out = '<b>' + label + '</b>이 둘 다 잘 맞아 — 나는 ' + moodWhy('mid', win.self) + ', 상대는 ' + moodWhy('end', win.partner) + '.';
+  var negs = [];
+  if(win.self.topNeg) negs.push('나에게 ' + win.self.topNeg.label + '이 있어');
+  if(win.partner.topNeg) negs.push('상대에게 ' + win.partner.topNeg.label + '이 있어');
+  if(negs.length) out += ' 다만 ' + negs.join(', ') + ' ' + moodNegTip((win.partner.topNeg || win.self.topNeg).key);
+  return out;
+}
+function renderCoupleResult(){
+  var ctx = dailyCtx; if(!ctx) return;
+  var res = computeCouple(); if(!res) return;
+  var hap = res.hap;
+  var hapHtml = hap
+    ? '<p class="couple-hap">두 사람 일간은 <b>' + STEM[ctx.kari.day.s] + '·' + STEM[res.partnerKari.day.s] + '</b> — <b>' + esc(hap) + '</b>으로 서로 끌어당기는 결이야.</p>'
+    : '<p class="couple-hap">두 사람 일간은 <b>' + STEM[ctx.kari.day.s] + '·' + STEM[res.partnerKari.day.s] + '</b> — 일간 합은 없지만, 각자 원국과 밤 일진의 결을 맞춰 봤어.</p>';
+  var d = res.nights[0].score - res.nights[1].score;
+  var cards = '';
+  res.nights.forEach(function(n){
+    var isBest = n.key === 'today' ? d >= 0 : d <= 0;
+    cards += '<div class="mood-night couple' + (isBest ? ' best' : '') + '" data-couple="' + n.key + '">'
+      + '<span class="mn-when">' + (n.key === 'today' ? '오늘 밤 · 자정 전' : '내일 새벽 · 자정 후') + '</span>'
+      + '<span class="mn-gz">' + n.g.gz + '일</span>'
+      + '<div class="mn-score-row"><b class="mn-score">' + n.score + '</b><span class="mn-label">궁합 무드</span></div>'
+      + '<div class="cp-row"><span class="cp-who">나</span><div class="mn-notes">' + moodNotesHtml(n.self.notes) + '</div></div>'
+      + '<div class="cp-row"><span class="cp-who">상대</span><div class="mn-notes">' + moodNotesHtml(n.partner.notes) + '</div></div>'
+      + '</div>';
+  });
+  var el = $('#coupleOut');
+  el.innerHTML = hapHtml + '<div class="mood-vs couple">' + cards + '</div><p class="mood-pick" id="couplePick">' + couplePickHtml(res) + '</p>';
+  el.classList.remove('hidden');
+}
+function bindDaily(){
+  var dOpen = $('#dailyOpenBtn'); if(dOpen) dOpen.addEventListener('click', openDailyFromReveal);
+  var dQuick = $('#dailyQuick'); if(dQuick) dQuick.addEventListener('click', openDailyFromEntry);
+  var dClose = $('#dailyClose'); if(dClose) dClose.addEventListener('click', closeDaily);
+  var dBack = $('#dailyBackdrop'); if(dBack) dBack.addEventListener('click', closeDaily);
+  $$('.daily-tab').forEach(function(b){ b.addEventListener('click', function(){ renderDaily(b.getAttribute('data-daily')); }); });
+  var dCta = $('#dailyCta'); if(dCta) dCta.addEventListener('click', dailyCtaClick);
+  var mBtn = $('#moodIntimacyBtn'); if(mBtn) mBtn.addEventListener('click', moodIntimacyClick);
+  var cTog = $('#coupleToggle'); if(cTog) cTog.addEventListener('click', function(){
+    var form = $('#coupleForm');
+    var open = form.classList.contains('hidden');
+    form.classList.toggle('hidden', !open);
+    cTog.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  $$('.pcal-btn').forEach(function(b){
+    b.addEventListener('click', function(){
+      coupleState.cal = b.getAttribute('data-pcal') === 'lunar' ? 'lunar' : 'solar';
+      $$('.pcal-btn').forEach(function(x){ x.classList.toggle('active', x === b); });
+      $('#coupleErr').textContent = '';
+    });
+  });
+  [['#pYear', 4], ['#pMonth', 2], ['#pDay', 2]].forEach(function(it){
+    var el = $(it[0]); if(!el) return;
+    el.addEventListener('input', function(){ var v = this.value.replace(/[^0-9]/g, '').slice(0, it[1]); if(this.value !== v) this.value = v; });
+    el.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); renderCoupleResult(); } });
+  });
+  var cGo = $('#coupleGo'); if(cGo) cGo.addEventListener('click', renderCoupleResult);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && $('#dailySheet').classList.contains('on')) closeDaily(); });
+}
+
 /* ---------- 토스트 ---------- */
 var toastTimer = null;
 function toast(msg){
@@ -2769,7 +3671,7 @@ function registerPlaySW(){
 
 /* 검증·디버그용 (화면에는 쓰지 않음) */
 window.SiniPlay = {
-  version: '1.3', platform: PLATFORM,
+  version: '1.4', platform: PLATFORM,
   getState: function(){ return { step: state.step, char: state.char, name: state.name, cal: state.cal, lunarLeap: state.lunarLeap, solar: state.solar, hour: state.hour, gender: state.gender, concern: state.concern, unlocked: state.unlocked, remaining: state.remaining, typing: state.typing, aiLive: state.aiLive, lastAiError: state.lastAiError, payMethod: state.payMethod, purchases: state.purchases }; },
   getCalc: function(){ return state.calc; },
   getKari: function(){ return state.kari; },
@@ -2786,15 +3688,29 @@ window.SiniPlay = {
   selectChar: selectChar,
   openSheet: openSheet,
   closeSheet: closeSheet,
-  compute: computeSaju
+  compute: computeSaju,
+  dailyGanji: dayGanjiOf,
+  dailyTwoDays: dailyTwoDays,
+  dailyRelations: dailyRelations,
+  dailyAnalyze: dailyAnalyze,
+  dailyNightMood: nightMood,
+  dailyDohwa: dailyDohwa,
+  stemHapName: stemHapName,
+  openDaily: openDaily,
+  closeDaily: closeDaily,
+  getDailyCtx: function(){ return dailyCtx; }
 };
 
 /* ---------- 시작 ---------- */
 applyPlatform();
 applyMatchBanner();
 bind();
+bindDaily();
 buildCharPicker();
+(function(){ var sp0 = readSavedProfile(); if(sp0 && CHARS[sp0.char]) state.char = sp0.char; })();
 selectChar(state.char, true);
+applySavedQuick();
+updateDailyEntry();
 go('entry');
 registerPlaySW();
 
